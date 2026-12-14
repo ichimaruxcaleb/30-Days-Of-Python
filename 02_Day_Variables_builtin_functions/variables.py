@@ -1,18 +1,21 @@
 
 # Variables in Python
 
-first_name = 'Asabeneh'
-last_name = 'Yetayeh'
-country = 'Finland'
-city = 'Helsinki'
-age = 250
-is_married = True
-skills = ['HTML', 'CSS', 'JS', 'React', 'Python']
-person_info = {
-    'firstname': 'Asabeneh',
-    'lastname': 'Yetayeh',
-    'country': 'Finland',
-    'city': 'Helsinki'
+first_name = 'Jin'
+last_name = 'Long'
+country = 'China'
+city = 'Shanghai'
+age = 31
+is_married = False
+skills = ['HTML', 'CSS', 'JavaScript', 'TypeScriptr', 'React', 'Vue', 'Nodejs', 'Python']
+
+example_person_info = {
+    'firstname': first_name,
+    'lastname': last_name,
+    'country': country,
+    'city': city,
+    age: age,
+    '结婚': is_married
 }
 
 # Printing the values stored in the variables
