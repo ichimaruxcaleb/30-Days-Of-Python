@@ -11,8 +11,8 @@ print(2 * 3)   # multiplication(*)
 print(3 ** 2)  # exponential(**) = 3 * 3 = 9
 print(3 ** 4)  # 3 * 3 * 3 * 3 = 81
 
-print(3 / 2)   # division(/)
-print(3 // 2)  # Floor division operator(//)
+print(3 / 2)   # 3 / 2 = 1.5
+print(3 // 2)  # 向下取整 5 // 2 = 2.5 向下取整就是2
 
 # Checking data types
 

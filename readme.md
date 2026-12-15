@@ -1,5 +1,7 @@
 # 🐍 30 Days Of Python
 
+> **个人学习工作台**：📊 [学习进度表 (`PROGRESS.md`)](./PROGRESS.md) | 🧪 [测试校验器 (`check_quiz.py`)](./check_quiz.py) | 🇨🇳 [中文教程 (`Chinese/`)](./Chinese/README.md) | 🇬🇧 [英文原文 (`English/`)](./English/README.md)
+
 |# Day | Topics                                                    |
 |------|:---------------------------------------------------------:|
 | 01  |  [Introduction](./readme.md)|
@@ -69,18 +71,7 @@ Every contribution, big or small, makes a huge difference. Thank you for your su
   </sub>
 </div>
 
-🇫🇷 [French](./French/README_fr.md)
-SP [Spanish](./Spanish/readme.md)
-DE [German](./German/readme.md)
-🇧🇷 [Portuguese](./Portuguese/README.md)
-🇨🇳 [Chinese](./Chinese/README.md)
-🇬🇷 [Greek](./Greek/readme.md)
-SA [Arabic](./Arabic/readme.md)
-KO [Korean](./Korean/readme_ko.md)
-UK [Ukrainian](./Ukrainian/readme.md)
-UZ [Uzbek](./Uzbek)
-FA [Persain](./Persain/readme.md)
-RU [Russian](./Russian/readme.md)
+🇬🇧 [English](./English/README.md) | 🇨🇳 [Chinese (中文)](./Chinese/README.md)
 
 
 [Day 2 >>](./02_Day_Variables_builtin_functions/02_variables_builtin_functions.md)
