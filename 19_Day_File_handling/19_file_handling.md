@@ -1,72 +1,56 @@
-<div align="center">
-  <h1> 30 Days Of Python: Day 19 - File Handling </h1>
-  <a class="header-badge" target="_blank" href="https://www.linkedin.com/in/asabeneh/">
-  <img src="https://img.shields.io/badge/style--5eba00.svg?label=LinkedIn&logo=linkedin&style=social">
-  </a>
-  <a class="header-badge" target="_blank" href="https://twitter.com/Asabeneh">
-  <img alt="Twitter Follow" src="https://img.shields.io/twitter/follow/asabeneh?style=social">
-  </a>
-<sub>Author:
-<a href="https://www.linkedin.com/in/asabeneh/" target="_blank">Asabeneh Yetayeh</a><br>
-<small>Second Edition: July, 2021</small>
-</sub>
-</div>
+# 30天Python编程挑战：第19天 - 文件处理
 
-[<< Day 18](../18_Day_Regular_expressions/18_regular_expressions.md) | [Day 20 >>](../20_Day_Python_package_manager/20_python_package_manager.md)
+- [第19天](#-第19天)
+  - [文件处理](#文件处理)
+    - [打开文件进行读取](#打开文件进行读取)
+    - [打开文件进行写入和更新](#打开文件进行写入和更新)
+    - [删除文件](#删除文件)
+  - [文件类型](#文件类型)
+    - [带有txt扩展名的文件](#带有txt扩展名的文件)
+    - [带有json扩展名的文件](#带有json扩展名的文件)
+    - [将JSON转换为字典](#将json转换为字典)
+    - [将字典转换为JSON](#将字典转换为json)
+    - [保存为JSON文件](#保存为json文件)
+    - [带有csv扩展名的文件](#带有csv扩展名的文件)
+    - [带有xlsx扩展名的文件](#带有xlsx扩展名的文件)
+    - [带有xml扩展名的文件](#带有xml扩展名的文件)
+  - [💻 练习：第19天](#-练习第19天)
+    - [练习：级别1](#练习级别1)
+    - [练习：级别2](#练习级别2)
+    - [练习：级别3](#练习级别3)
 
-![30DaysOfPython](../images/30DaysOfPython_banner3@2x.png)
+# 📘 第19天
 
-- [📘 Day 19](#-day-19)
-  - [File Handling](#file-handling)
-    - [Opening Files for Reading](#opening-files-for-reading)
-    - [Opening Files for Writing and Updating](#opening-files-for-writing-and-updating)
-    - [Deleting Files](#deleting-files)
-  - [File Types](#file-types)
-    - [File with txt Extension](#file-with-txt-extension)
-    - [File with json Extension](#file-with-json-extension)
-    - [Changing JSON to Dictionary](#changing-json-to-dictionary)
-    - [Changing Dictionary to JSON](#changing-dictionary-to-json)
-    - [Saving as JSON File](#saving-as-json-file)
-    - [File with csv Extension](#file-with-csv-extension)
-    - [File with xlsx Extension](#file-with-xlsx-extension)
-    - [File with xml Extension](#file-with-xml-extension)
-  - [💻 Exercises: Day 19](#-exercises-day-19)
-    - [Exercises: Level 1](#exercises-level-1)
-    - [Exercises: Level 2](#exercises-level-2)
-    - [Exercises: Level 3](#exercises-level-3)
+## 文件处理
 
-# 📘 Day 19
+到目前为止，我们已经了解了不同的Python数据类型。我们通常在不同的文件格式中存储数据。除了处理文件外，在本节中我们还将看到不同的文件格式（.txt、.json、.xml、.csv、.tsv、.excel）。首先，让我们熟悉使用常见文件格式（.txt）处理文件。
 
-## File Handling
-
-So far we have seen different Python data types. We usually store our data in different file formats. In addition to handling files, we will also see different file formats(.txt, .json, .xml, .csv, .tsv, .excel) in this section. First, let us get familiar with handling files with common file format(.txt).
-
-File handling is an import part of programming which allows us to create, read, update and delete files. In Python to handle data we use _open()_ built-in function.
+文件处理是编程的重要部分，它允许我们创建、读取、更新和删除文件。在Python中，处理数据我们使用内置函数 _open()_。
 
 ```py
-# Syntax
-open('filename', mode) # mode(r, a, w, x, t,b)  could be to read, write, update
+# 语法
+open('filename', mode) # mode(r, a, w, x, t, b) 可以是读取、写入、更新
 ```
 
-- "r" - Read - Default value. Opens a file for reading, it returns an error if the file does not exist
-- "a" - Append - Opens a file for appending, creates the file if it does not exist
-- "w" - Write - Opens a file for writing, creates the file if it does not exist
-- "x" - Create - Creates the specified file, returns an error if the file exists
-- "t" - Text - Default value. Text mode
-- "b" - Binary - Binary mode (e.g. images)
+- "r" - 读取 - 默认值。打开文件进行读取，如果文件不存在则返回错误
+- "a" - 追加 - 打开文件进行追加，如果文件不存在则创建文件
+- "w" - 写入 - 打开文件进行写入，如果文件不存在则创建文件
+- "x" - 创建 - 创建指定的文件，如果文件已存在则返回错误
+- "t" - 文本 - 默认值。文本模式
+- "b" - 二进制 - 二进制模式（例如图像）
 
-### Opening Files for Reading
+### 打开文件进行读取
 
-The default mode of _open_ is reading, so we do not have to specify 'r' or 'rt'. I have created and saved a file named reading_file_example.txt in the files directory. Let us see how it is done:
+_open_ 的默认模式是读取，因此我们不必指定'r'或'rt'。我已经在files目录中创建并保存了一个名为reading_file_example.txt的文件。让我们看看它是如何完成的：
 
 ```py
 f = open('./files/reading_file_example.txt')
 print(f) # <_io.TextIOWrapper name='./files/reading_file_example.txt' mode='r' encoding='UTF-8'>
 ```
 
-As you can see in the example above, I printed the opened file and it gave  some information about it. Opened file has different reading methods: _read()_, _readline_, _readlines_. An opened file has to be closed with _close()_ method.
+如上例所示，我打印了打开的文件，它提供了一些关于文件的信息。已打开的文件有不同的读取方法：_read()_、_readline_、_readlines_。打开的文件必须用 _close()_ 方法关闭。
 
-- _read()_: read the whole text as string. If we want to limit the number of characters we want to read, we can limit it by passing int value to the *read(number)* method.
+- _read()_：将整个文本作为字符串读取。如果我们想限制想要读取的字符数，可以通过向 *read(number)* 方法传递int值来限制。
 
 ```py
 f = open('./files/reading_file_example.txt')
@@ -77,13 +61,13 @@ f.close()
 ```
 
 ```sh
-# output
+# 输出
 <class 'str'>
 This is an example to show how to open a file and read.
 This is the second line of the text.
 ```
 
-Instead of printing all the text, let us print the first 10 characters of the text file.
+与其打印所有文本，不如打印文本文件的前10个字符。
 
 ```py
 f = open('./files/reading_file_example.txt')
@@ -94,12 +78,12 @@ f.close()
 ```
 
 ```sh
-# output
+# 输出
 <class 'str'>
 This is an
 ```
 
-- _readline()_: read only the first line
+- _readline()_：只读取第一行
 
 ```py
 f = open('./files/reading_file_example.txt')
@@ -110,12 +94,12 @@ f.close()
 ```
 
 ```sh
-# output
+# 输出
 <class 'str'>
 This is an example to show how to open a file and read.
 ```
 
-- _readlines()_: read all the text line by line and returns a list of lines
+- _readlines()_：逐行读取所有文本，并返回一个行列表
 
 ```py
 f = open('./files/reading_file_example.txt')
@@ -126,12 +110,12 @@ f.close()
 ```
 
 ```sh
-# output
+# 输出
 <class 'list'>
 ['This is an example to show how to open a file and read.\n', 'This is the second line of the text.']
 ```
 
-Another way to get all the lines as a list is using _splitlines()_:
+获取所有行作为列表的另一种方法是使用 _splitlines()_：
 
 ```py
 f = open('./files/reading_file_example.txt')
@@ -142,12 +126,12 @@ f.close()
 ```
 
 ```sh
-# output
+# 输出
 <class 'list'>
 ['This is an example to show how to open a file and read.', 'This is the second line of the text.']
 ```
 
-After we open a file, we should close it. There is a high tendency of forgetting to close them. There is a new way of opening files using _with_ - closes the files by itself. Let us rewrite the the previous example with the _with_ method:
+在打开文件后，我们应该关闭它。我们很容易忘记关闭它们。有一种使用 _with_ 打开文件的新方法——它会自动关闭文件。让我们用 _with_ 方法重写前面的例子：
 
 ```py
 with open('./files/reading_file_example.txt') as f:
@@ -157,35 +141,35 @@ with open('./files/reading_file_example.txt') as f:
 ```
 
 ```sh
-# output
+# 输出
 <class 'list'>
 ['This is an example to show how to open a file and read.', 'This is the second line of the text.']
 ```
 
-### Opening Files for Writing and Updating
+### 打开文件进行写入和更新
 
-To write to an existing file, we must add a mode as parameter to the _open()_ function:
+要写入现有文件，我们必须向 _open()_ 函数添加模式作为参数：
 
-- "a" - append - will append to the end of the file, if the file does not exist it creates a new file.
-- "w" - write - will overwrite any existing content, if the file does not exist it creates.
+- "a" - 追加 - 将在文件末尾追加，如果文件不存在则创建一个新文件。
+- "w" - 写入 - 将覆盖任何现有内容，如果文件不存在则创建。
 
-Let us append some text to the file we have been reading:
+让我们在我们一直在读取的文件中追加一些文本：
 
 ```py
 with open('./files/reading_file_example.txt','a') as f:
-    f.write('This text has to be appended at the end')
+    f.write('此文本必须附加在末尾')
 ```
 
-The method below creates a new file, if the file does not exist:
+如果文件不存在，以下方法将创建一个新文件：
 
 ```py
 with open('./files/writing_file_example.txt','w') as f:
-    f.write('This text will be written in a newly created file')
+    f.write('这段文本将被写入新创建的文件中')
 ```
 
-### Deleting Files
+### 删除文件
 
-We have seen in previous section, how to make and remove a directory using _os_ module. Again now, if we want to remove a file we use _os_ module.
+我们在前面的部分中已经看到，如何使用 _os_ 模块创建和删除目录。现在，如果我们想删除一个文件，我们也使用 _os_ 模块。
 
 ```py
 import os
@@ -193,51 +177,51 @@ os.remove('./files/example.txt')
 
 ```
 
-If the file does not exist, the remove method will raise an error, so it is good to use a condition like this:
+如果文件不存在，remove方法将引发错误，因此最好使用条件语句：
 
 ```py
 import os
 if os.path.exists('./files/example.txt'):
     os.remove('./files/example.txt')
 else:
-    print('The file does not exist')
+    print('文件不存在')
 ```
 
-## File Types
+## 文件类型
 
-### File with txt Extension
+### 带有txt扩展名的文件
 
-File with _txt_ extension is a very common form of data and we have covered it in the previous section. Let us move to the JSON file
+带有 _txt_ 扩展名的文件是一种非常常见的数据形式，我们已经在前面的部分中介绍了它。让我们转到JSON文件。
 
-### File with json Extension
+### 带有json扩展名的文件
 
-JSON stands for JavaScript Object Notation. Actually, it is a stringified JavaScript object or Python dictionary.
+JSON代表JavaScript对象表示法。实际上，它是一个字符串化的JavaScript对象或Python字典。
 
-_Example:_
+_示例:_
 
 ```py
-# dictionary
+# 字典
 person_dct= {
     "name":"Asabeneh",
     "country":"Finland",
     "city":"Helsinki",
-    "skills":["JavaScrip", "React","Python"]
+    "skills":["JavaScript", "React","Python"]
 }
-# JSON: A string form a dictionary
+# JSON: 字典的字符串形式
 person_json = "{'name': 'Asabeneh', 'country': 'Finland', 'city': 'Helsinki', 'skills': ['JavaScrip', 'React', 'Python']}"
 
-# we use three quotes and make it multiple line to make it more readable
+# 我们使用三个引号并使其多行以使其更具可读性
 person_json = '''{
     "name":"Asabeneh",
     "country":"Finland",
     "city":"Helsinki",
-    "skills":["JavaScrip", "React","Python"]
+    "skills":["JavaScript", "React","Python"]
 }'''
 ```
 
-### Changing JSON to Dictionary
+### 将JSON转换为字典
 
-To change a JSON to a dictionary, first we import the json module and then we use _loads_ method.
+要将JSON更改为字典，首先我们导入json模块，然后使用 _loads_ 方法。
 
 ```py
 import json
@@ -246,9 +230,9 @@ person_json = '''{
     "name": "Asabeneh",
     "country": "Finland",
     "city": "Helsinki",
-    "skills": ["JavaScrip", "React", "Python"]
+    "skills": ["JavaScript", "React", "Python"]
 }'''
-# let's change JSON to dictionary
+# 将JSON字符串更改为字典
 person_dct = json.loads(person_json)
 print(type(person_dct))
 print(person_dct)
@@ -256,107 +240,142 @@ print(person_dct['name'])
 ```
 
 ```sh
-# output
+# 输出
 <class 'dict'>
 {'name': 'Asabeneh', 'country': 'Finland', 'city': 'Helsinki', 'skills': ['JavaScrip', 'React', 'Python']}
 Asabeneh
 ```
 
-### Changing Dictionary to JSON
+### 将字典转换为JSON
 
-To change a dictionary to a JSON we use _dumps_ method from the json module.
+要将字典更改为JSON，我们使用 _dumps_ 方法。
 
 ```py
 import json
-# python dictionary
+# python字典
 person = {
     "name": "Asabeneh",
     "country": "Finland",
     "city": "Helsinki",
-    "skills": ["JavaScrip", "React", "Python"]
+    "skills": ["JavaScript", "React", "Python"]
 }
-# let's convert it to  json
-person_json = json.dumps(person, indent=4) # indent could be 2, 4, 8. It beautifies the json
+# 将字典转换为JSON字符串
+person_json = json.dumps(person, indent=4) # indent可以是2, 4, 8. 它漂亮地打印了。
 print(type(person_json))
 print(person_json)
 ```
 
 ```sh
-# output
-# when you print it, it does not have the quote, but actually it is a string
-# JSON does not have type, it is a string type.
+# 输出
 <class 'str'>
 {
     "name": "Asabeneh",
     "country": "Finland",
     "city": "Helsinki",
     "skills": [
-        "JavaScrip",
+        "JavaScript",
         "React",
         "Python"
     ]
 }
 ```
 
-### Saving as JSON File
+### 保存为JSON文件
 
-We can also save our data as a json file. Let us save it as a json file using the following steps. For writing a json file, we use the json.dump() method, it can take dictionary, output file, ensure_ascii and indent.
+我们也可以将我们的数据保存为JSON文件。让我们使用前面的示例保存：
 
 ```py
 import json
-# python dictionary
+# python字典
 person = {
     "name": "Asabeneh",
     "country": "Finland",
     "city": "Helsinki",
-    "skills": ["JavaScrip", "React", "Python"]
+    "skills": ["JavaScript", "React", "Python"]
 }
 with open('./files/json_example.json', 'w', encoding='utf-8') as f:
     json.dump(person, f, ensure_ascii=False, indent=4)
 ```
 
-In the code above, we use encoding and indentation. Indentation makes the json file easy to read.
+在上面的代码中，我们使用了编码和确保_ascii参数。这些参数是为了保存非ASCII字符，如果我们想保存非英语字符。下面是一个包含非ASCII字符的示例：
 
-### File with csv Extension
+```py
+import json
+# python字典
+person = {
+    "name": "张三",
+    "country": "中国",
+    "city": "北京",
+    "skills": ["JavaScript", "React", "Python"]
+}
+with open('./files/json_example.json', 'w', encoding='utf-8') as f:
+    json.dump(person, f, ensure_ascii=False, indent=4)
+```
 
-CSV stands for comma separated values. CSV is a simple file format used to store tabular data, such as a spreadsheet or database. CSV is a very common data format in data science.
+现在，让我们读取我们刚刚创建的json文件：
 
-**Example:**
+```py
+import json
+with open('./files/json_example.json', 'r', encoding='utf-8') as f:
+    person = json.load(f)
+    print(person)
+```
+
+```sh
+# 输出
+{'name': '张三', 'country': '中国', 'city': '北京', 'skills': ['JavaScript', 'React', 'Python']}
+```
+
+### 带有csv扩展名的文件
+
+CSV代表逗号分隔值。CSV是一种简单的文件格式，用于存储表格数据，如电子表格或数据库。CSV是数据科学中非常常见的数据格式。
+
+**示例：**
 
 ```csv
 "name","country","city","skills"
 "Asabeneh","Finland","Helsinki","JavaScript"
 ```
 
-**Example:**
+**示例：**
 
 ```py
 import csv
 with open('./files/csv_example.csv') as f:
-    csv_reader = csv.reader(f, delimiter=',') # we use, reader method to read csv
+    csv_reader = csv.reader(f, delimiter=',') # w+ 创建文件（如果不存在）
     line_count = 0
     for row in csv_reader:
         if line_count == 0:
-            print(f'Column names are :{", ".join(row)}')
+            print(f'列名为: {", ".join(row)}')
             line_count += 1
         else:
-            print(
-                f'\t{row[0]} is a teachers. He lives in {row[1]}, {row[2]}.')
+            print(f'{row[0]}来自{row[1]}的{row[2]}。 他了解{row[3]}')
             line_count += 1
-    print(f'Number of lines:  {line_count}')
+    print(f'已处理{line_count}行。')
 ```
 
 ```sh
-# output:
-Column names are :name, country, city, skills
-Number of lines:  1
-        Asabeneh is a teacher. He lives in Finland, Helsinki.
-Number of lines:  2
+# 输出:
+列名为: name, country, city, skills
+Asabeneh来自Finland的Helsinki。 他了解JavaScript
+已处理2行。
 ```
 
-### File with xlsx Extension
+我们还可以使用相同的方法将数据写入csv文件
 
-To read excel files we need to install _xlrd_ package. We will cover this after we cover package installing using pip.
+```py
+import csv
+with open('./files/csv_example.csv', 'w', encoding='UTF8', newline='') as f:
+    writer = csv.writer(f)
+    # 写入列名
+    writer.writerow(['name', 'country', 'city', 'skills'])
+    # 写入数据
+    writer.writerow(['Asabeneh', 'Finland', 'Helsinki', 'JavaScript'])
+```
+
+### 带有xlsx扩展名的文件
+
+要读取Excel文件，我们需要安装xlrd包。我们将使用它来读取Excel文件。
 
 ```py
 import xlrd
@@ -365,10 +384,11 @@ print(excel_book.nsheets)
 print(excel_book.sheet_names)
 ```
 
-### File with xml Extension
+### 带有xml扩展名的文件
 
-XML is another structured data format which looks like HTML. In XML the tags are not predefined. The first line is an XML declaration. The person tag is the root of the XML. The person has a gender attribute.
-**Example:XML**
+XML是一种元标记语言，非常类似于HTML。在XML中，我们可以使用自己的标签，从而使其更加灵活。我们使用XML主要是为了结构化数据。在Python中有少量的XML库。在本部分中，我们将使用xml.etree.ElementTree模块。
+
+**示例：XML**
 
 ```xml
 <?xml version="1.0"?>
@@ -377,14 +397,56 @@ XML is another structured data format which looks like HTML. In XML the tags are
   <country>Finland</country>
   <city>Helsinki</city>
   <skills>
-    <skill>JavaScrip</skill>
+    <skill>JavaScript</skill>
     <skill>React</skill>
     <skill>Python</skill>
   </skills>
 </person>
 ```
 
-For more information on how to read an XML file check the [documentation](https://docs.python.org/2/library/xml.etree.elementtree.html)
+我们将使用xml.etree.ElementTree模块来解析XML文件。
+
+```py
+import xml.etree.ElementTree as ET
+tree = ET.parse('./files/xml_example.xml')
+root = tree.getroot()
+print('Root tag:', root.tag)
+print('Attribute:', root.attrib)
+for child in root:
+    print('字段: ', child.tag)
+```
+
+```sh
+# 输出
+Root tag: person
+Attribute: {'gender': 'female'}
+字段:  name
+字段:  country
+字段:  city
+字段:  skills
+```
+
+```py
+import xml.etree.ElementTree as ET
+tree = ET.parse('./files/xml_example.xml')
+root = tree.getroot()
+print('Root tag:', root.tag)
+print('Attribute:', root.attrib)
+for child in root:
+    print('字段: ', child.tag)
+```
+
+```sh
+# 输出
+Root tag: person
+Attribute: {'gender': 'female'}
+字段:  name
+字段:  country
+字段:  city
+字段:  skills
+```
+
+让我们获取更多细节：
 
 ```py
 import xml.etree.ElementTree as ET
@@ -394,123 +456,94 @@ print('Root tag:', root.tag)
 print('Attribute:', root.attrib)
 for child in root:
     print('field: ', child.tag)
+    if child.tag != 'skills':
+        print(child.text)
+    else:
+        for skill in child:
+            print(skill.text)
 ```
 
 ```sh
-# output
+# 输出
 Root tag: person
-Attribute: {'gender': 'male'}
-field: name
-field: country
-field: city
-field: skills
+Attribute: {'gender': 'female'}
+field:  name
+Asabeneh
+field:  country
+Finland
+field:  city
+Helsinki
+field:  skills
+JavaScript
+React
+Python
 ```
 
-🌕 You are making a big progress. Maintain your momentum, keep the good work. Now do some exercises for your brain and muscles.
+## 💻 练习：第19天
 
-## 💻 Exercises: Day 19
+### 练习：级别1
 
-### Exercises: Level 1
+1. 编写一个函数，该函数需要一个参数（文件名）并统计文件中单词的数量
+2. 阅读obama_speech.txt文件并计算单词数
+3. 阅读michelle_obama_speech.txt文件并计算单词数
+4. 阅读donald_speech.txt文件并计算单词数
+5. 阅读melina_trump_speech.txt文件并计算单词数
 
-1. Write a function which count number of lines and number of words in a text. All the files are in the data the folder:
-   1) Read obama_speech.txt file and count number of lines and words
-   2) Read michelle_obama_speech.txt file and count number of lines and words
-   3) Read donald_speech.txt file and count number of lines and words
-   4) Read melina_trump_speech.txt file and count number of lines and words
-2. Read the countries_data.json data file in data directory, create a function that finds the ten most spoken languages
+### 练习：级别2
 
-   ```py
-   # Your output should look like this
-   print(most_spoken_languages(filename='./data/countries_data.json', 10))
-   [(91, 'English'),
-   (45, 'French'),
-   (25, 'Arabic'),
-   (24, 'Spanish'),
-   (9, 'Russian'),
-   (9, 'Portuguese'),
-   (8, 'Dutch'),
-   (7, 'German'),
-   (5, 'Chinese'),
-   (4, 'Swahili'),
-   (4, 'Serbian')]
+1. 从编程语言中提取所有Python目录文件：
+   a) 处理30DaysOfPython文件夹，提取出所有python文件，并将它们的名称存储在files_list.txt文件中
+   b) 创建一个名为find_python.py的脚本，可以通过命令行运行它
+   c) 添加一个名为--version的标志来处理命令行参数
 
-   # Your output should look like this
-   print(most_spoken_languages(filename='./data/countries_data.json', 3))
-   [(91, 'English'),
-   (45, 'French'),
-   (25, 'Arabic')]
-   ```
+### 练习：级别3
 
-3. Read the countries_data.json data file in data directory, create a function that creates a list of the ten most populated countries
+1. 使用以下数据集创建一个JSON文件：
+    ```py
+    python_libraries = [
+    {
+        "库名称": "Django",
+        "创建者": "Adrian Holovaty",
+        "首次发布年份": 2005,
+        "版本": "4.0.2",
+        "用途": "Web开发",
+        "描述": "Django让您可以快速构建更好的Web应用程序。"
+    },
+    {
+        "库名称": "Flask",
+        "创建者": "Armin Ronacher",
+        "首次发布年份": 2010,
+        "版本": "2.0.2",
+        "用途": "Web开发",
+        "描述": "Flask是一个轻量级的WSGI Web应用程序框架。"
+    },
+    {
+        "库名称": "NumPy",
+        "创建者": "Travis Oliphant",
+        "首次发布年份": 2005,
+        "版本": "1.22.0",
+        "用途": "科学计算",
+        "描述": "NumPy是Python中用于科学计算的基础包。"
+    },
+    {
+        "库名称": "Pandas",
+        "创建者": "Wes McKinney",
+        "首次发布年份": 2008,
+        "版本": "1.4.0",
+        "用途": "数据分析",
+        "描述": "pandas是一个用于数据分析和数据操作的开源库。"
+    },
+    {
+        "库名称": "Matplotlib",
+        "创建者": "John D. Hunter",
+        "首次发布年份": 2003,
+        "版本": "3.5.1",
+        "用途": "数据可视化",
+        "描述": "Matplotlib是一个用于在Python中创建静态、动画和交互式可视化的库。"
+    }
+    ]
+    ```
 
-   ```py
-   # Your output should look like this
-   print(most_populated_countries(filename='./data/countries_data.json', 10))
+🎉 恭喜！🎉
 
-   [
-   {'country': 'China', 'population': 1377422166},
-   {'country': 'India', 'population': 1295210000},
-   {'country': 'United States of America', 'population': 323947000},
-   {'country': 'Indonesia', 'population': 258705000},
-   {'country': 'Brazil', 'population': 206135893},
-   {'country': 'Pakistan', 'population': 194125062},
-   {'country': 'Nigeria', 'population': 186988000},
-   {'country': 'Bangladesh', 'population': 161006790},
-   {'country': 'Russian Federation', 'population': 146599183},
-   {'country': 'Japan', 'population': 126960000}
-   ]
-
-   # Your output should look like this
-
-   print(most_populated_countries(filename='./data/countries_data.json', 3))
-   [
-   {'country': 'China', 'population': 1377422166},
-   {'country': 'India', 'population': 1295210000},
-   {'country': 'United States of America', 'population': 323947000}
-   ]
-   ```
-
-### Exercises: Level 2
-
-1. Extract all incoming email addresses as a list from the email_exchange_big.txt file.
-2. Find the most common words in the English language. Call the name of your function find_most_common_words, it will take two parameters - a string or a file and a positive integer, indicating the number of words. Your function will return an array of tuples in descending order. Check the output
-
-```py
-    # Your output should look like this
-    print(find_most_common_words('sample.txt', 10))
-    [(10, 'the'),
-    (8, 'be'),
-    (6, 'to'),
-    (6, 'of'),
-    (5, 'and'),
-    (4, 'a'),
-    (4, 'in'),
-    (3, 'that'),
-    (2, 'have'),
-    (2, 'I')]
-
-    # Your output should look like this
-    print(find_most_common_words('sample.txt', 5))
-
-    [(10, 'the'),
-    (8, 'be'),
-    (6, 'to'),
-    (6, 'of'),
-    (5, 'and')]
-```
-
-3. Use the function, find_most_frequent_words to find:
-   1) The ten most frequent words used in [Obama's speech](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/data/obama_speech.txt)
-   2) The ten most frequent words used in [Michelle's speech](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/data/michelle_obama_speech.txt)
-   3) The ten most frequent words used in [Trump's speech](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/data/donald_speech.txt)
-   4) The ten most frequent words used in [Melina's speech](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/data/melina_trump_speech.txt)
-4. Write a python application that checks similarity between two texts. It takes a file or a string as a parameter and it will evaluate the similarity of the two texts. For instance check the similarity between the transcripts of [Michelle's](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/data/michelle_obama_speech.txt) and [Melina's](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/data/melina_trump_speech.txt) speech. You may need a couple of functions, function to clean the text(clean_text), function to remove support words(remove_support_words) and finally to check the similarity(check_text_similarity). List of [stop words](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/data/stop_words.py) are in the data directory
-5. Find the 10 most repeated words in the romeo_and_juliet.txt
-6. Read the [hacker news csv](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/data/hacker_news.csv) file and find out:
-   1) Count the number of lines containing python or Python
-   2) Count the number lines containing JavaScript, javascript or Javascript
-   3) Count the number lines containing Java and not JavaScript
-
-🎉 CONGRATULATIONS ! 🎉
-
-[<< Day 18](../18_Day_Regular_expressions/18_regular_expressions.md) | [Day 20 >>](../20_Day_Python_package_manager/20_python_package_manager.md)
+[<< 第 18 天](../18_Day_Regular_expressions/18_regular_expressions.md) | [第 20 天 >>](../20_Day_Python_package_manager/20_python_package_manager.md) 

@@ -74,7 +74,7 @@ print(last_three)   # hon
 
 # 切片时跳过字符（指定步长）
 language = 'Python'
-pto = language[0:6:2]
+pto = language[0:6:2] # [start:end:step]
 print(pto)  # Pto
 
 # 转义字符
@@ -159,11 +159,10 @@ print(challenge.isalpha())  # False（包含空格，不是纯字母）
 num = '123'
 print(num.isalpha())      # False
 
-# isdecimal(): 检查是否全部为十进制数字字符（注：下方原代码误写成了 find）
+# isdecimal(): 检查是否全部为十进制数字字符
 
-challenge = 'thirty days of python'
-print(challenge.find('y'))  # 5
-print(challenge.find('th'))  # 0
+print('123456'.isdecimal()) # True
+print('123.4'.isdecimal()) # False
 
 # isdigit(): 检查是否全部为数字字符
 

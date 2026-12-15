@@ -1,41 +1,22 @@
-<div align="center">
+# 30天Python编程挑战：第30天 - 总结
 
-  <h1> 30 Days Of Python: Day 30- Conclusions</h1>
-  <a class="header-badge" target="_blank" href="https://www.linkedin.com/in/asabeneh/">
-  <img src="https://img.shields.io/badge/style--5eba00.svg?label=LinkedIn&logo=linkedin&style=social">
-  </a>
-  <a class="header-badge" target="_blank" href="https://twitter.com/Asabeneh">
-  <img alt="Twitter Follow" src="https://img.shields.io/twitter/follow/asabeneh?style=social">
-  </a>
+- [第30天](#第30天)
+  - [总结](#总结)
+  - [感言](#感言)
 
+# 第30天
 
-<sub>Author:
-<a href="https://www.linkedin.com/in/asabeneh/" target="_blank">Asabeneh Yetayeh</a><br>
-<small>Second Edition: July, 2021</small>
-</sub>
+## 总结
 
-</div>
+在准备这些材料的过程中，我学到了很多，你们也激励我做得更多。恭喜你达到这个水平。如果你完成了所有的练习和项目，现在你有能力走向数据分析、数据科学、机器学习或网络开发的道路。[支持作者提供更多教育材料](https://www.paypal.com/paypalme/asabeneh)。
 
-[<< Day 29](../29_Day_Building_API/29_building_API.md)
-![30DaysOfPython](../images/30DaysOfPython_banner3@2x.png)
+## 感言
 
-- [Day 30](#day-30)
-  - [Conclusions](#conclusions)
-  - [Testimony](#testimony)
+现在是时候表达你对作者和30天Python挑战的想法了。你可以在这个[链接](https://www.asabeneh.com/testimonials)上留下你的感言。
 
-# Day 30
-
-
-## Conclusions
-
-In the process of preparing this material I  have learned quite a lot and you have inspired me to do more. Congratulations for making it to this level. If you have done all the exercise and the projects, now you are capable to go to  a data analysis, data science, machine learning or web development paths. [Support the author for more educational materials](https://www.paypal.com/paypalme/asabeneh).
-
-## Testimony
-Now it is time to express your thoughts about the Author and 30DaysOfPython. You can leave your testimonial on this [link](https://www.asabeneh.com/testimonials)
-
-GIVE FEEDBACK:
+提供反馈：
 http://thirtydayofpython-api.herokuapp.com/feedback
 
-🎉 CONGRATULATIONS ! 🎉
+🎉 恭喜！🎉
 
-[<< Day 29](../29_Day_Building_API/29_building_API.md)
+[<< 第 29 天](../29_Day_Building_API/29_building_API.md) 

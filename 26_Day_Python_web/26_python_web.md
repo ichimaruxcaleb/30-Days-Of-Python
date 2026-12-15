@@ -1,67 +1,48 @@
-<div align="center">
-  <h1> 30 Days Of Python: Day 26 - Python for web </h1>
-  <a class="header-badge" target="_blank" href="https://www.linkedin.com/in/asabeneh/">
-  <img src="https://img.shields.io/badge/style--5eba00.svg?label=LinkedIn&logo=linkedin&style=social">
-  </a>
-  <a class="header-badge" target="_blank" href="https://twitter.com/Asabeneh">
-  <img alt="Twitter Follow" src="https://img.shields.io/twitter/follow/asabeneh?style=social">
-  </a>
+# 30天Python编程挑战：第26天 - Python网络编程
 
-  <sub>Author:
-  <a href="https://www.linkedin.com/in/asabeneh/" target="_blank">Asabeneh Yetayeh</a><br>
-  <small>Second Edition: July, 2021</small>
-  </sub>
-</div>
-</div>
-
-[<< Day 25 ](../25_Day_Pandas/25_pandas.md) | [Day 27 >>](../27_Day_Python_with_mongodb/27_python_with_mongodb.md)
-
-![30DaysOfPython](../images/30DaysOfPython_banner3@2x.png)
-
-- [📘 Day 26](#-day-26)
-  - [Python for Web](#python-for-web)
+- [第26天](#-第26天)
+  - [Python网络编程](#python网络编程)
     - [Flask](#flask)
-      - [Folder structure](#folder-structure)
-    - [Setting up your project directory](#setting-up-your-project-directory)
-    - [Creating routes](#creating-routes)
-    - [Creating templates](#creating-templates)
-    - [Python Script](#python-script)
-    - [Navigation](#navigation)
-    - [Creating a layout](#creating-a-layout)
-      - [Serving Static File](#serving-static-file)
-    - [Deployment](#deployment)
-      - [Creating Heroku account](#creating-heroku-account)
-      - [Login to Heroku](#login-to-heroku)
-      - [Create requirements and Procfile](#create-requirements-and-procfile)
-      - [Pushing project to heroku](#pushing-project-to-heroku)
-  - [Exercises: Day 26](#exercises-day-26)
+      - [文件夹结构](#文件夹结构)
+    - [设置项目目录](#设置项目目录)
+    - [创建路由](#创建路由)
+    - [创建模板](#创建模板)
+    - [Python脚本](#python脚本)
+    - [导航](#导航)
+    - [创建布局](#创建布局)
+      - [提供静态文件](#提供静态文件)
+    - [部署](#部署)
+      - [创建Heroku账户](#创建heroku账户)
+      - [登录Heroku](#登录heroku)
+      - [创建requirements和Procfile](#创建requirements和procfile)
+      - [将项目推送到Heroku](#将项目推送到heroku)
+  - [练习：第26天](#练习第26天)
 
-# 📘 Day 26
+# 📘 第26天
 
-## Python for Web
+## Python网络编程
 
-Python is a general purpose programming language and it can be used for many places. In this section, we will see how we use Python for the web. There are many Python web frame works. Django and Flask are the most popular ones. Today, we will see how to use Flask for web development.
+Python是一种通用编程语言，可以用于多种场合。在本节中，我们将看到如何使用Python进行网络开发。Python有许多Web框架。Django和Flask是最流行的框架。今天，我们将学习如何使用Flask进行Web开发。
 
 ### Flask
 
-Flask is a web development framework written in Python. Flask uses Jinja2 template engine. Flask can be also used with other modern front libraries such as React.
+Flask是用Python编写的Web开发框架。Flask使用Jinja2模板引擎。Flask也可以与其他现代前端库（如React）一起使用。
 
-If you did not install the virtualenv package yet install it first. Virtual environment will allows to isolate project dependencies from the local machine dependencies.
+如果你还没有安装virtualenv包，请先安装它。虚拟环境将允许隔离项目依赖与本地机器依赖。
 
-#### Folder structure
+#### 文件夹结构
 
-After completing all the step, your project file structure should look like this:
+完成所有步骤后，你的项目文件结构应该如下所示：
 
 ```sh
-
 ├── Procfile
 ├── app.py
 ├── env
-│   ├── bin
+│   ├── bin
 ├── requirements.txt
 ├── static
-│   └── css
-│       └── main.css
+│   └── css
+│       └── main.css
 └── templates
     ├── about.html
     ├── home.html
@@ -70,17 +51,17 @@ After completing all the step, your project file structure should look like this
     └── result.html
 ```
 
-### Setting up your project directory
+### 设置项目目录
 
-Follow the following steps to get started with Flask.
+按照以下步骤开始使用Flask。
 
-Step 1: install virtualenv using the following command.
+步骤1：使用以下命令安装virtualenv。
 
 ```sh
 pip install virtualenv
 ```
 
-Step 2:
+步骤2：
 
 ```sh
 asabeneh@Asabeneh:~/Desktop$ mkdir python_for_web
@@ -99,66 +80,71 @@ Werkzeug==0.16.0
 (env) asabeneh@Asabeneh:~/Desktop/python_for_web$
 ```
 
-We created a project director named python_for_web. Inside the project we created a virtual environment *venv* which could be any name but I prefer to call it _venv_. Then we activated the virtual environment. We used pip freeze to check the installed packages in the project directory. The result of pip freeze was empty because a package was not installed yet.
+我们创建了一个名为python_for_web的项目目录。在项目中，我们创建了一个虚拟环境*venv*，它可以是任何名称，但我喜欢称它为_venv_。然后我们激活了虚拟环境。我们使用pip freeze检查项目目录中安装的包。pip freeze的结果是空的，因为还没有安装包。
 
-Now, let's create app.py file in the project directory and write the following code. The app.py file will be the main file in the project. The following code has flask module, os module.
+现在，让我们在项目目录中创建app.py文件并编写以下代码。app.py文件将是项目中的主文件。以下代码包含flask模块和os模块。
 
-### Creating routes
+### 创建路由
 
-The home route.
+主页路由。
 
 ```py
-# let's import the flask
+# 导入flask
 from flask import Flask
-import os # importing operating system module
+import os # 导入操作系统模块
 
 app = Flask(__name__)
 
-@app.route('/') # this decorator create the home route
+@app.route('/') # 这个装饰器创建主页路由
 def home ():
-    return '<h1>Welcome</h1>'
-
-if __name__ == '__main__':
-    # for deployment we use the environ
-    # to make it work for both production and development
-    port = int(os.environ.get("PORT", 5000))
-    app.run(debug=True, host='0.0.0.0', port=port)
-```
-
-To run the flask application, write python app.py in the main flask application directory.
-
-After you run _python app.py_ check local host 5000.
-
-Let us add additional route.
-Creating about route
-
-```py
-# let's import the flask
-from flask import Flask
-import os # importing operating system module
-
-app = Flask(__name__)
-
-@app.route('/') # this decorator create the home route
-def home ():
-    return '<h1>Welcome</h1>'
+    return '<h1>欢迎</h1>'
 
 @app.route('/about')
 def about():
-    return '<h1>About us</h1>'
+    return '<h1>关于我们</h1>'
+
 
 if __name__ == '__main__':
-    # for deployment we use the environ
-    # to make it work for both production and development
+    # 部署时我们使用环境变量
+    # 使其同时适用于生产和开发环境
     port = int(os.environ.get("PORT", 5000))
     app.run(debug=True, host='0.0.0.0', port=port)
 ```
 
-Now, we added the about route in the above code. How about if we want to render an HTML file instead of string? It is possible to render HTML file using the function *render_template*. Let us create a folder called templates and create home.html and about.html in the project directory. Let us also import the *render_template* function from flask.
+要运行flask应用程序，在主flask应用程序目录中输入python app.py。
 
-### Creating templates
+运行_python app.py_后，检查本地主机5000端口。
 
-Create the HTML files inside templates folder.
+让我们添加额外的路由。
+创建关于路由
+
+```py
+# 导入flask
+from flask import Flask
+import os # 导入操作系统模块
+
+app = Flask(__name__)
+
+@app.route('/') # 这个装饰器创建主页路由
+def home ():
+    return '<h1>欢迎</h1>'
+
+@app.route('/about')
+def about():
+    return '<h1>关于我们</h1>'
+
+if __name__ == '__main__':
+    # 部署时我们使用环境变量
+    # 使其同时适用于生产和开发环境
+    port = int(os.environ.get("PORT", 5000))
+    app.run(debug=True, host='0.0.0.0', port=port)
+```
+
+现在，我们在上面的代码中添加了关于路由。如果我们想渲染HTML文件而不是字符串呢？使用*render_template*函数可以渲染HTML文件。让我们在项目目录中创建一个名为templates的文件夹，并在其中创建home.html和about.html。让我们也从flask导入*render_template*函数。
+
+### 创建模板
+
+在templates文件夹内创建HTML文件。
 
 home.html
 
@@ -168,11 +154,11 @@ home.html
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Home</title>
+    <title>主页</title>
   </head>
 
   <body>
-    <h1>Welcome Home</h1>
+    <h1>欢迎回家</h1>
   </body>
 </html>
 ```
@@ -185,27 +171,27 @@ about.html
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>About</title>
+    <title>关于</title>
   </head>
 
   <body>
-    <h1>About Us</h1>
+    <h1>关于我们</h1>
   </body>
 </html>
 ```
 
-### Python Script
+### Python脚本
 
 app.py
 
 ```py
-# let's import the flask
+# 导入flask
 from flask import Flask, render_template
-import os # importing operating system module
+import os # 导入操作系统模块
 
 app = Flask(__name__)
 
-@app.route('/') # this decorator create the home route
+@app.route('/') # 这个装饰器创建主页路由
 def home ():
     return render_template('home.html')
 
@@ -214,59 +200,57 @@ def about():
     return render_template('about.html')
 
 if __name__ == '__main__':
-    # for deployment we use the environ
-    # to make it work for both production and development
+    # 部署时我们使用环境变量
+    # 使其同时适用于生产和开发环境
     port = int(os.environ.get("PORT", 5000))
     app.run(debug=True, host='0.0.0.0', port=port)
 ```
 
-As you can see to go to different pages or to navigate we need a navigation. Let's add a link to each page or let's create a layout which we use to every page.
+正如你所看到的，为了访问不同的页面或进行导航，我们需要一个导航。让我们为每个页面添加一个链接，或者创建一个我们用于每个页面的布局。
 
-### Navigation
+### 导航
 
 ```html
 <ul>
-  <li><a href="/">Home</a></li>
-  <li><a href="/about">About</a></li>
+  <li><a href="/">主页</a></li>
+  <li><a href="/about">关于</a></li>
 </ul>
 ```
 
-Now, we can navigate between the pages using the above link. Let us create additional page which handle form data. You can call it any name, I like to call it post.html.
+现在，我们可以使用上面的链接在页面之间导航。让我们创建一个额外的页面来处理表单数据。你可以给它取任何名字，我喜欢称它为post.html。
 
-We can inject data to the HTML files using Jinja2 template engine.
+我们可以使用Jinja2模板引擎向HTML文件注入数据。
 
 ```py
-# let's import the flask
+# 导入flask
 from flask import Flask, render_template, request, redirect, url_for
-import os # importing operating system module
+import os # 导入操作系统模块
 
 app = Flask(__name__)
 
-@app.route('/') # this decorator create the home route
+@app.route('/') # 这个装饰器创建主页路由
 def home ():
     techs = ['HTML', 'CSS', 'Flask', 'Python']
-    name = '30 Days Of Python Programming'
-    return render_template('home.html', techs=techs, name = name, title = 'Home')
+    name = '30天Python编程挑战'
+    return render_template('home.html', techs=techs, name=name, title='主页')
 
 @app.route('/about')
 def about():
-    name = '30 Days Of Python Programming'
-    return render_template('about.html', name = name, title = 'About Us')
+    name = '30天Python编程挑战'
+    return render_template('about.html', name=name, title='关于我们')
 
 @app.route('/post')
 def post():
-    name = 'Text Analyzer'
-    return render_template('post.html', name = name, title = name)
-
+    name = '编程语言文章'
+    path = request.path
+    return render_template('post.html', name=name, path=path, title='文章')
 
 if __name__ == '__main__':
-    # for deployment
-    # to make it work for both production and development
+    # 部署时我们使用环境变量
+    # 使其同时适用于生产和开发环境
     port = int(os.environ.get("PORT", 5000))
     app.run(debug=True, host='0.0.0.0', port=port)
 ```
-
-Let's see the templates too:
 
 home.html
 
@@ -276,19 +260,20 @@ home.html
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Home</title>
+    <title>{{title}}</title>
   </head>
 
   <body>
     <ul>
-      <li><a href="/">Home</a></li>
-      <li><a href="/about">About</a></li>
+      <li><a href="/">主页</a></li>
+      <li><a href="/about">关于</a></li>
+      <li><a href="/post">文章</a></li>
     </ul>
-    <h1>Welcome to {{name}}</h1>
-     <ul>
-    {% for tech in techs %}
+    <h1>欢迎回到{{name}}</h1>
+    <ul>
+      {% for tech in techs %}
       <li>{{tech}}</li>
-    {% endfor %}
+      {% endfor %}
     </ul>
   </body>
 </html>
@@ -302,28 +287,156 @@ about.html
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>About Us</title>
+    <title>{{title}}</title>
   </head>
 
   <body>
     <ul>
-      <li><a href="/">Home</a></li>
-      <li><a href="/about">About</a></li>
+      <li><a href="/">主页</a></li>
+      <li><a href="/about">关于</a></li>
+      <li><a href="/post">文章</a></li>
     </ul>
-    <h1>About Us</h1>
-    <h2>{{name}}</h2>
+    <h1>关于{{name}}</h1>
   </body>
 </html>
 ```
 
-### Creating a layout
+post.html
 
-In the template files, there are lots of repeated codes, we can write a layout and we can remove the repetition. Let's create layout.html inside the templates folder.
-After we create the layout we will import to every file.
+```html
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{title}}</title>
+  </head>
 
-#### Serving Static File
+  <body>
+    <ul>
+      <li><a href="/">主页</a></li>
+      <li><a href="/about">关于</a></li>
+      <li><a href="/post">文章</a></li>
+    </ul>
+    <h1>{{name}}</h1>
+    <p>当前路径: {{path}}</p>
+    <form action="/result" method="POST">
+      <div>
+        <input
+          type="text"
+          name="first_name"
+          placeholder="第一名字"
+          required
+        />
+      </div>
+      <div>
+        <input
+          type="text"
+          name="last_name"
+          placeholder="姓氏"
+          required
+        />
+      </div>
+      <div>
+        <input type="text" name="old_job" placeholder="旧工作" />
+      </div>
+      <div>
+        <input type="text" name="current_job" placeholder="当前工作" />
+      </div>
+      <div>
+        <input type="text" name="country" placeholder="国家" />
+      </div>
+      <div>
+        <button type="submit">提交</button>
+      </div>
+    </form>
+  </body>
+</html>
+```
 
-Create a static folder in your project directory. Inside the static folder create CSS or styles folder and create a CSS stylesheet. We use the *url_for* module to serve the static file. 
+现在，让我们添加一个接收表单数据的路由。我们使用POST方法，因为我们将收到表单数据。
+
+```py
+# 导入flask
+from flask import Flask, render_template, request, redirect, url_for
+import os # 导入操作系统模块
+
+app = Flask(__name__)
+
+@app.route('/') # 这个装饰器创建主页路由
+def home():
+    techs = ['HTML', 'CSS', 'Flask', 'Python']
+    name = '30天Python编程挑战'
+    return render_template('home.html', techs=techs, name=name, title='主页')
+
+@app.route('/about')
+def about():
+    name = '30天Python编程挑战'
+    return render_template('about.html', name=name, title='关于我们')
+
+@app.route('/post')
+def post():
+    name = '文章'
+    return render_template('post.html', name=name, title='文章')
+
+
+@app.route('/result', methods=['POST'])
+def result():
+    first_name = request.form['first_name']
+    last_name = request.form['last_name']
+    old_job = request.form['old_job']
+    current_job = request.form['current_job']
+    country = request.form['country']
+    print(first_name, last_name, old_job, current_job, country)
+    result_data = {
+        'first_name':first_name,
+        'last_name':last_name,
+        'old_job': old_job,
+        'current_job': current_job,
+        'country':country
+    }
+    return render_template('result.html', result_data = result_data, title= '结果')
+
+if __name__ == '__main__':
+    # 部署时我们使用环境变量
+    # 使其同时适用于生产和开发环境
+    port = int(os.environ.get("PORT", 5000))
+    app.run(debug=True, host='0.0.0.0', port=port)
+```
+
+result.html
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{title}}</title>
+  </head>
+
+  <body>
+    <ul>
+      <li><a href="/">主页</a></li>
+      <li><a href="/about">关于</a></li>
+      <li><a href="/post">文章</a></li>
+    </ul>
+    <h1>表单数据</h1>
+
+    <ul>
+      <li>第一名字: {{result_data.first_name}}</li>
+      <li>姓氏: {{result_data.last_name}}</li>
+      <li>旧工作: {{result_data.old_job}}</li>
+      <li>当前工作: {{result_data.current_job}}</li>
+      <li>国家: {{result_data.country}}</li>
+    </ul>
+  </body>
+</html>
+```
+
+在现实世界中，我们不会在所有页面中重复HTML代码。而是创建一个布局并将其继承到其他文件中。让我们使用继承（模板）。现在，我们需要创建的不是三个不同的文件，而是一个名为layout.html的布局文件。然后其他文件将继承它。
+
+### 创建布局
 
 layout.html
 
@@ -334,7 +447,7 @@ layout.html
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link
-      href="https://fonts.googleapis.com/css?family=Lato:300,400|Nunito:300,400|Raleway:300,400,500&display=swap"
+      href="https://fonts.googleapis.com/css?family=Lato:300,400|Nunito:300,400|Raleway:300,400&display=swap"
       rel="stylesheet"
     />
     <link
@@ -342,9 +455,9 @@ layout.html
       href="{{ url_for('static', filename='css/main.css') }}"
     />
     {% if title %}
-    <title>30 Days of Python - {{ title}}</title>
+    <title>30天Python - {{ title}}</title>
     {% else %}
-    <title>30 Days of Python</title>
+    <title>30天Python</title>
     {% endif %}
   </head>
 
@@ -352,19 +465,17 @@ layout.html
     <header>
       <div class="menu-container">
         <div>
-          <a class="brand-name nav-link" href="/">30DaysOfPython</a>
+          <a class="brand-name nav-link" href="/">30天Python</a>
         </div>
         <ul class="nav-lists">
           <li class="nav-list">
-            <a class="nav-link active" href="{{ url_for('home') }}">Home</a>
+            <a class="nav-link active" href="{{ url_for('home') }}">主页</a>
           </li>
           <li class="nav-list">
-            <a class="nav-link active" href="{{ url_for('about') }}">About</a>
+            <a class="nav-link active" href="{{ url_for('about') }}">关于</a>
           </li>
           <li class="nav-list">
-            <a class="nav-link active" href="{{ url_for('post') }}"
-              >Text Analyzer</a
-            >
+            <a class="nav-link active" href="{{ url_for('post') }}">文章</a>
           </li>
         </ul>
       </div>
@@ -376,20 +487,20 @@ layout.html
 </html>
 ```
 
-Now, lets remove all the repeated code in the other template files and import the layout.html. The href is using _url_for_ function with the name of the route function to connect each navigation route.
+在上面的布局中，我们创建了一个可以被所有继承布局的页面使用的公共布局。在布局内部，我们可以看到导航链接。我们使用{% block content %}{% endblock %}标记以允许子模板添加内容。
 
 home.html
 
 ```html
 {% extends 'layout.html' %} {% block content %}
 <div class="container">
-  <h1>Welcome to {{name}}</h1>
+  <h1>欢迎回到{{name}}</h1>
   <p>
-    This application clean texts and analyse the number of word, characters and
-    most frequent words in the text. Check it out by click text analyzer at the
-    menu. You need the following technologies to build this web application:
+    这个项目是通过使用以下技术构建的:
+    <span class="tech">Flask</span>, <span class="tech">Python</span>
+    and <span class="tech">HTML</span> CSS</span>
   </p>
-  <ul class="tech-lists">
+  <ul>
     {% for tech in techs %}
     <li class="tech">{{tech}}</li>
 
@@ -405,10 +516,9 @@ about.html
 ```html
 {% extends 'layout.html' %} {% block content %}
 <div class="container">
-  <h1>About {{name}}</h1>
+  <h1>关于{{name}}</h1>
   <p>
-    This is a 30 days of python programming challenge. If you have been coding
-    this far, you are awesome. Congratulations for the job well done!
+    这个挑战是一个30天编程挑战，旨在帮助你学习Python编程语言，通过每天解决一个Python问题。
   </p>
 </div>
 {% endblock %}
@@ -419,13 +529,26 @@ post.html
 ```html
 {% extends 'layout.html' %} {% block content %}
 <div class="container">
-  <h1>Text Analyzer</h1>
-  <form action="https://thirtydaysofpython-v1.herokuapp.com/post" method="POST">
+  <h1>{{name}}</h1>
+  <p>{{path}}</p>
+  <form action="/result" method="POST">
     <div>
-      <textarea rows="25" name="content" autofocus></textarea>
+      <input type="text" name="first_name" placeholder="第一名字" required />
     </div>
     <div>
-      <input type="submit" class="btn" value="Process Text" />
+      <input type="text" name="last_name" placeholder="姓氏" required />
+    </div>
+    <div>
+      <input type="text" name="old_job" placeholder="旧工作" />
+    </div>
+    <div>
+      <input type="text" name="current_job" placeholder="当前工作" />
+    </div>
+    <div>
+      <input type="text" name="country" placeholder="国家" />
+    </div>
+    <div>
+      <button type="submit">提交</button>
     </div>
   </form>
 </div>
@@ -433,139 +556,262 @@ post.html
 {% endblock %}
 ```
 
-Request methods, there are different request methods(GET, POST, PUT, DELETE) are the common request methods which allow us to do CRUD(Create, Read, Update, Delete) operation.
+result.html
 
-In the post, route we will use GET and POST method alternative depending on the type of request, check how it looks in the code below. The request method is a function to handle request methods and also to access form data.
-app.py
+```html
+{% extends 'layout.html' %} {% block content %}
+<div class="container">
+  <h1>表单数据</h1>
+  <ul>
+    <li>第一名字: {{result_data.first_name}}</li>
+    <li>姓氏: {{result_data.last_name}}</li>
+    <li>旧工作: {{result_data.old_job}}</li>
+    <li>当前工作: {{result_data.current_job}}</li>
+    <li>国家: {{result_data.country}}</li>
+  </ul>
+</div>
 
-```py
-# let's import the flask
-from flask import Flask, render_template, request, redirect, url_for
-import os # importing operating system module
-
-app = Flask(__name__)
-# to stop caching static file
-app.config['SEND_FILE_MAX_AGE_DEFAULT'] = 0
-
-
-
-@app.route('/') # this decorator create the home route
-def home ():
-    techs = ['HTML', 'CSS', 'Flask', 'Python']
-    name = '30 Days Of Python Programming'
-    return render_template('home.html', techs=techs, name = name, title = 'Home')
-
-@app.route('/about')
-def about():
-    name = '30 Days Of Python Programming'
-    return render_template('about.html', name = name, title = 'About Us')
-
-@app.route('/result')
-def result():
-    return render_template('result.html')
-
-@app.route('/post', methods= ['GET','POST'])
-def post():
-    name = 'Text Analyzer'
-    if request.method == 'GET':
-         return render_template('post.html', name = name, title = name)
-    if request.method =='POST':
-        content = request.form['content']
-        print(content)
-        return redirect(url_for('result'))
-
-if __name__ == '__main__':
-    # for deployment
-    # to make it work for both production and development
-    port = int(os.environ.get("PORT", 5000))
-    app.run(debug=True, host='0.0.0.0', port=port)
+{% endblock %}
 ```
 
-So far, we have seen how to use template and how to inject data to template, how to a common layout.
-Now, lets handle static file. Create a folder called static in the project director and create a folder called css. Inside css folder create main.css. Your main. css file will be linked to the layout.html.
+#### 提供静态文件
 
-You don't have to write the css file, copy and use it. Let's move on to deployment.
+以下是main.css文件，我们将把它放在static/css目录中：
 
-### Deployment
+```css
+/* === GENERAL === */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Lato", sans-serif;
+  background-color: #f0f8ea;
+}
 
-#### Creating Heroku account
+.container {
+  max-width: 80%;
+  margin: auto;
+  padding: 30px;
+}
 
-Heroku provides a free deployment service for both front end and fullstack applications. Create an account on [heroku](https://www.heroku.com/) and install the heroku [CLI](https://devcenter.heroku.com/articles/heroku-cli) for you machine.
-After installing heroku write the following command
+ul {
+  list-style-type: none;
+  padding: 0;
+}
 
-#### Login to Heroku
+.tech {
+  color: #5bbc2e;
+}
 
-```sh
-asabeneh@Asabeneh:~$ heroku login
-heroku: Press any key to open up the browser to login or q to exit:
+/* === HEADER === */
+header {
+  background-color: #5bbc2e;
+}
+
+.menu-container {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 30px;
+}
+
+.brand-name {
+  color: white;
+  font-weight: 800;
+  font-size: 24px;
+}
+
+.nav-lists {
+  display: flex;
+}
+
+.nav-list {
+  margin-right: 15px;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: white;
+  font-weight: 300;
+}
+
+/* === FORM === */
+
+form {
+  margin: 30px 0;
+  border: 1px solid #ddd;
+  padding: 30px;
+  border-radius: 10px;
+}
+
+form > div {
+  margin-bottom: 15px;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  outline: 0;
+  font-size: 16px;
+  box-sizing: border-box;
+  margin-top: 5px;
+}
+
+button {
+  padding: 12px 24px;
+  border: 0;
+  background-color: #5bbc2e;
+  color: white;
+  border-radius: 10px;
+  font-size: 16px;
+  outline: 0;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #4b9c25;
+}
 ```
 
-Let's see the result by clicking any key from the keyboard. When you press any key from you keyboard it will open the heroku login page and click the login page. Then you will local machine will be connected to the remote heroku server. If you are connected to remote server, you will see this.
+### 部署
+
+#### 创建Heroku账户
+
+Heroku提供了一个免费的托管服务。如果你想要部署一个应用程序，你应该有一个Heroku账户。
+
+#### 登录Heroku
 
 ```sh
-asabeneh@Asabeneh:~$ heroku login
+asabeneh@Asabeneh:~/Desktop/python_for_web$ heroku login
 heroku: Press any key to open up the browser to login or q to exit:
-Opening browser to https://cli-auth.heroku.com/auth/browser/be12987c-583a-4458-a2c2-ba2ce7f41610
+Opening browser to https://cli-auth.heroku.com/auth/cli/browser/ec0972d5-d8c6-4adf-b004-a42a22dd09a8
 Logging in... done
 Logged in as asabeneh@gmail.com
-asabeneh@Asabeneh:~$
+asabeneh@Asabeneh:~/Desktop/python_for_web$
 ```
 
-#### Create requirements and Procfile
+#### 创建requirements和Procfile
 
-Before we push our code to remote server, we need requirements
-
-- requirements.txt
-- Procfile
+在部署应用程序之前，我们需要告诉Heroku哪些依赖包需要安装，以及如何运行应用程序。Heroku使用requirements.txt文件获取应用程序依赖包的信息。使用pip freeze命令列出所有依赖包及其版本，并将其写入requirements.txt。
 
 ```sh
-(env) asabeneh@Asabeneh:~/Desktop/python_for_web$ pip freeze
+asabeneh@Asabeneh:~/Desktop/python_for_web$ pip freeze
 Click==7.0
 Flask==1.1.1
 itsdangerous==1.1.0
 Jinja2==2.10.3
 MarkupSafe==1.1.1
 Werkzeug==0.16.0
-(env) asabeneh@Asabeneh:~/Desktop/python_for_web$ touch requirements.txt
-(env) asabeneh@Asabeneh:~/Desktop/python_for_web$ pip freeze > requirements.txt
-(env) asabeneh@Asabeneh:~/Desktop/python_for_web$ cat requirements.txt
-Click==7.0
-Flask==1.1.1
-itsdangerous==1.1.0
-Jinja2==2.10.3
-MarkupSafe==1.1.1
-Werkzeug==0.16.0
-(env) asabeneh@Asabeneh:~/Desktop/python_for_web$ touch Procfile
-(env) asabeneh@Asabeneh:~/Desktop/python_for_web$ ls
-Procfile          env/              static/
-app.py            requirements.txt  templates/
-(env) asabeneh@Asabeneh:~/Desktop/python_for_web$
+asabeneh@Asabeneh:~/Desktop/python_for_web$ pip freeze > requirements.txt
 ```
 
-The Procfile will have the command which run the application in the web server in our case on Heroku.
+Procfile告诉Heroku如何运行应用程序。在本例中，我们使用Gunicorn作为WSGI HTTP服务器，用于运行Python Web应用程序。我们需要将Gunicorn添加到我们的依赖包中。
 
 ```sh
-web: python app.py
+asabeneh@Asabeneh:~/Desktop/python_for_web$ pip install gunicorn
+asabeneh@Asabeneh:~/Desktop/python_for_web$ pip freeze > requirements.txt
 ```
 
-#### Pushing project to heroku
+现在，让我们创建一个Procfile，并添加以下内容：
 
-Now, it is ready to be deployed. Steps to deploy the application on heroku
+```sh
+web: gunicorn app:app
+```
 
-1. git init
-2. git add .
-3. git commit -m "commit message"
-4. heroku create 'name of the app as one word'
-5. git push heroku master
-6. heroku open(to launch the deployed application)
+#### 将项目推送到Heroku
 
-After this step you will get an application like [this](http://thirdaysofpython-practice.herokuapp.com/)
+```sh
+asabeneh@Asabeneh:~/Desktop/python_for_web$ heroku create 30-days-of-python-app
+Creating ⬢ 30-days-of-python-app... done
+https://30-days-of-python-app.herokuapp.com/ | https://git.heroku.com/30-days-of-python-app.git
+asabeneh@Asabeneh:~/Desktop/python_for_web$ git init
+Initialized empty Git repository in /home/asabeneh/Desktop/python_for_web/.git/
+asabeneh@Asabeneh:~/Desktop/python_for_web$ heroku git:remote -a 30-days-of-python-app
+set git remote heroku to https://git.heroku.com/30-days-of-python-app.git
+asabeneh@Asabeneh:~/Desktop/python_for_web$ echo -e "venv\n.vscode" > .gitignore
+asabeneh@Asabeneh:~/Desktop/python_for_web$ git add .
+asabeneh@Asabeneh:~/Desktop/python_for_web$ git commit -m "first python web app"
+[master (root-commit) 9dfcc6a] first python web app
+ 9 files changed, 403 insertions(+)
+ create mode 100644 .gitignore
+ create mode 100644 Procfile
+ create mode 100644 app.py
+ create mode 100644 requirements.txt
+ create mode 100644 static/css/main.css
+ create mode 100644 templates/about.html
+ create mode 100644 templates/home.html
+ create mode 100644 templates/layout.html
+ create mode 100644 templates/post.html
+ create mode 100644 templates/result.html
+asabeneh@Asabeneh:~/Desktop/python_for_web$ git push heroku master
+Enumerating objects: 14, done.
+Counting objects: 100% (14/14), done.
+Delta compression using up to 2 threads
+Compressing objects: 100% (12/12), done.
+Writing objects: 100% (14/14), 6.08 KiB | 1.52 MiB/s, done.
+Total 14 (delta 2), reused 0 (delta 0)
+remote: Compressing source files... done.
+remote: Building source:
+remote:
+remote: -----> Python app detected
+remote: -----> Installing python-3.6.10
+remote: -----> Installing pip
+remote: -----> Installing dependencies with Pipenv 2018.5.18…
+remote:        Installing dependencies from Pipfile.lock (872ae5)…
+remote: -----> Installing SQLite3
+remote: -----> $ python manage.py collectstatic --noinput
+remote:        Traceback (most recent call last):
+remote:          File "manage.py", line 10, in <module>
+remote:            from app import app
+remote:        ModuleNotFoundError: No module named 'app'
+remote:
+remote:  !     Error while running '$ python manage.py collectstatic --noinput'.
+remote:        See traceback above for details.
+remote:
+remote:        You may need to update application code to resolve this error.
+remote:        Or, you can disable collectstatic for this application:
+remote:
+remote:           $ heroku config:set DISABLE_COLLECTSTATIC=1
+remote:
+remote:        https://devcenter.heroku.com/articles/django-assets
+remote: -----> Discovering process types
+remote:        Procfile declares types -> web
+remote:
+remote: -----> Compressing...
+remote:        Done: 55.7M
+remote: -----> Launching...
+remote:        Released v3
+remote:        https://30-days-of-python-app.herokuapp.com/ deployed to Heroku
+remote:
+remote: Verifying deploy... done.
+To https://git.heroku.com/30-days-of-python-app.git
+ * [new branch]      master -> master
+asabeneh@Asabeneh:~/Desktop/python_for_web$
+```
 
-## Exercises: Day 26
+如你所见，我们已经成功地创建了第一个网络应用程序、对其进行部署，并将其托管在Heroku上。您可以使用此[链接](https://30-days-of-python-app.herokuapp.com/)尝试本应用程序。
 
-1. You will build [this application](https://thirtydaysofpython-v1-final.herokuapp.com/). Only the text analyser part is left
+事不宜迟，让我们做一些练习，巩固所学到的知识。
 
+## 练习：第26天
 
-🎉 CONGRATULATIONS ! 🎉
+1. 创建一个名为"成绩计算器"的Flask应用程序。用户可以输入他们的分数、科目名称，然后应用程序应根据分数显示不同的消息：
+   - 如果分数≥90，显示"优秀！你的[科目]成绩是[分数]"。
+   - 如果80≤分数<90，显示"很好！你的[科目]成绩是[分数]"。
+   - 如果70≤分数<80，显示"一般！你的[科目]成绩是[分数]"。
+   - 如果60≤分数<70，显示"及格！你的[科目]成绩是[分数]"。
+   - 如果分数<60，显示"你需要更加努力！你的[科目]成绩是[分数]"。
 
-[<< Day 25 ](../25_Day_Pandas/25_pandas.md) | [Day 27 >>](../27_Day_Python_with_mongodb/27_python_with_mongodb.md)
+2. 创建一个"体重指数计算器"应用程序，计算体重指数(BMI)，公式为体重(kg)/(身高(m)²)。根据BMI值显示不同的健康状态：
+   - BMI<18.5："体重过轻"
+   - 18.5≤BMI<24.9："健康体重"
+   - 25≤BMI<29.9："超重"
+   - BMI≥30："肥胖"
+
+3. 创建一个博客应用程序，用户可以添加、编辑和删除博客文章。
+
+4. 创建一个"任务管理器"应用程序，用户可以添加、查看和删除任务。
+
+🎉 恭喜！🎉
+
+[<< 第 25 天](../25_Day_Pandas/25_pandas.md) | [第 27 天 >>](../27_Day_Python_with_mongodb/27_python_with_mongodb.md) 

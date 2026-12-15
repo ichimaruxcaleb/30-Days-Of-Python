@@ -1,5 +1,5 @@
 <div align="center">
-  <h1> 30 Days Of Python: Day 13 - List Comprehension</h1>
+  <h1>Python 30 天挑战：第 13 天 - 列表推导式</h1>
   <a class="header-badge" target="_blank" href="https://www.linkedin.com/in/asabeneh/">
   <img src="https://img.shields.io/badge/style--5eba00.svg?label=LinkedIn&logo=linkedin&style=social">
   </a>
@@ -7,168 +7,167 @@
   <img alt="Twitter Follow" src="https://img.shields.io/twitter/follow/asabeneh?style=social">
   </a>
 
-<sub>Author:
+<sub>作者:
 <a href="https://www.linkedin.com/in/asabeneh/" target="_blank">Asabeneh Yetayeh</a><br>
-<small> Second Edition: July, 2021</small>
+<small>第二版: 2021 年 7 月</small>
 </sub>
 
-
+</div>
 </div>
 
-[<< Day 12](../12_Day_Modules/12_modules.md) | [Day 14>>](../14_Day_Higher_order_functions/14_higher_order_functions.md)
+[<< 第 12 天](../12_Day_Modules/12_modules.md) | [第 14 天 >>](../14_Day_Higher_order_functions/14_higher_order_functions.md)
 
 ![30DaysOfPython](../images/30DaysOfPython_banner3@2x.png)
 
-- [📘 Day 13](#-day-13)
-  - [List Comprehension](#list-comprehension)
-  - [Lambda Function](#lambda-function)
-    - [Creating a Lambda Function](#creating-a-lambda-function)
-    - [Lambda Function Inside Another Function](#lambda-function-inside-another-function)
-  - [💻 Exercises: Day 13](#-exercises-day-13)
+- [📘 第 13 天](#📘-第-13-天)
+  - [列表推导式](#列表推导式)
+  - [Lambda 函数](#lambda函数)
+    - [创建 Lambda 函数](#创建-lambda-函数)
+    - [Lambda 函数在另一个函数中](#lambda-函数在另一个函数中)
+  - [💻 练习：第 13 天](#💻-练习第-13-天)
 
-# 📘 Day 13
+# 📘 第 13 天
 
-## List Comprehension
+## 列表推导式
 
-List comprehension in Python is a compact way of creating a list from a sequence. It is a short way to create a new list. List comprehension is considerably faster than processing a list using the _for_ loop.
+在 Python 中，列表推导式是一种从序列中创建列表的简洁方式。它是创建新列表的简短方法。列表推导式比使用 _for_ 循环处理列表快得多。
 
 ```py
-# syntax
-[expression for i in iterable if condition]
+# 语法
+[i for i in iterable if 表达式]
 ```
 
-**Example:1**
+**例子: 1**
 
-For instance if you want to change a string to a list of characters. You can use a couple of methods. Let's see some of them:
+例如，如果你想将字符串转换为字符列表。你可以使用几种方法。我们来看看其中的一些：
 
 ```py
-# One way
+# 一种方法
 language = 'Python'
-lst = list(language) # changing the string to list
+lst = list(language)  # 将字符串转换为列表
+print(type(lst))      # list
+print(lst)            # ['P', 'y', 't', 'h', 'o', 'n']
+
+# 第二种方法: 列表推导式
+lst = [i for i in language]
 print(type(lst))     # list
 print(lst)           # ['P', 'y', 't', 'h', 'o', 'n']
-
-# Second way: list comprehension
-lst = [i for i in language]
-print(type(lst)) # list
-print(lst)       # ['P', 'y', 't', 'h', 'o', 'n']
-
 ```
 
-**Example:2**
+**例子: 2**
 
-For instance if you want to generate a list of numbers
+例如，如果你想生成一个数字列表
 
 ```py
-# Generating numbers
-numbers = [i for i in range(11)]  # to generate numbers from 0 to 10
+# 生成数字
+numbers = [i for i in range(11)]  # 生成从0到10的数字
 print(numbers)                    # [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 
-# It is possible to do mathematical operations during iteration
+# 也可以在迭代过程中进行数学运算
 squares = [i * i for i in range(11)]
 print(squares)                    # [0, 1, 4, 9, 16, 25, 36, 49, 64, 81, 100]
 
-# It is also possible to make a list of tuples
+# 还可以生成元组列表
 numbers = [(i, i * i) for i in range(11)]
-print(numbers)                             # [(0, 0), (1, 1), (2, 4), (3, 9), (4, 16), (5, 25)]
-
+print(numbers)                    # [(0, 0), (1, 1), (2, 4), (3, 9), (4, 16), (5, 25)]
 ```
 
-**Example:2**
+**例子: 3**
 
-List comprehension can be combined with if expression
-
+列表推导式可以与 if 表达式结合使用
 
 ```py
-# Generating even numbers
-even_numbers = [i for i in range(21) if i % 2 == 0]  # to generate even numbers list in range 0 to 21
+# 生成偶数
+even_numbers = [i for i in range(21) if i % 2 == 0]  # 生成从0到21的偶数列表
 print(even_numbers)                    # [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20]
 
-# Generating odd numbers
-odd_numbers = [i for i in range(21) if i % 2 != 0]  # to generate odd numbers in range 0 to 21
+# 生成奇数
+odd_numbers = [i for i in range(21) if i % 2 != 0]  # 生成从0到21的奇数列表
 print(odd_numbers)                      # [1, 3, 5, 7, 9, 11, 13, 15, 17, 19]
-# Filter numbers: let's filter out positive even numbers from the list below
-numbers = [-8, -7, -3, -1, 0, 1, 3, 4, 5, 7, 6, 8, 10]
-positive_even_numbers = [i for i in numbers if i % 2 == 0 and i > 0]
-print(positive_even_numbers)                    # [2, 4, 6, 8, 10, 12, 14, 16, 18, 20]
 
-# Flattening a two dimensional array
+# 过滤数字：让我们从下面的列表中过滤出正偶数
+numbers = [-8, -7, -3, -1, 0, 1, 3, 4, 5, 7, 6, 8, 10]
+positive_even_numbers = [i for i in range(21) if i % 2 == 0 and i > 0]
+print(positive_even_numbers)           # [2, 4, 6, 8, 10, 12, 14, 16, 18, 20]
+
+# 扁平化三维数组
 list_of_lists = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
-flattened_list = [ number for row in list_of_lists for number in row]
-print(flattened_list)    # [1, 2, 3, 4, 5, 6, 7, 8, 9]
+flattened_list = [number for row in list_of_lists for number in row]
+print(flattened_list)                  # [1, 2, 3, 4, 5, 6, 7, 8, 9]
 ```
 
-## Lambda Function
+## Lambda 函数
 
-Lambda function is a small anonymous function without a name. It can take any number of arguments, but can only have one expression. Lambda function is similar to anonymous functions in JavaScript. We need it when we want to write an anonymous function inside another function.
+Lambda 函数是没有名字的小匿名函数。它可以接受任意数量的参数，但只能有一个表达式。Lambda 函数类似于 JavaScript 中的匿名函数。当我们想在另一个函数中编写匿名函数时，需要它。
 
-### Creating a Lambda Function
+### 创建 Lambda 函数
 
-To create a lambda function we use _lambda_ keyword followed by a parameter(s), followed by an expression. See the syntax and the example below. Lambda function does not use return but it explicitly returns the expression.
+要创建一个 lambda 函数，我们使用 _lambda_ 关键字，然后是一个或多个参数，再然后是一个表达式。请参阅下面的语法和示例。Lambda 函数不用 return，但它会隐式地返回表达式。
 
 ```py
-# syntax
+# 语法
 x = lambda param1, param2, param3: param1 + param2 + param3
 print(x(arg1, arg2, arg3))
 ```
 
-**Example:**
+**示例:**
 
 ```py
-# Named function
+# 命名函数
 def add_two_nums(a, b):
     return a + b
 
-print(add_two_nums(2, 3))     # 5
-# Lets change the above function to a lambda function
+print(add_two_nums(2, 3))  # 5
+
+# 让我们将上述函数更改为 lambda 函数
 add_two_nums = lambda a, b: a + b
-print(add_two_nums(2,3))    # 5
+print(add_two_nums(2, 3))  # 5
 
-# Self invoking lambda function
-(lambda a, b: a + b)(2,3) # 5 - need to encapsulate it in print() to see the result in the console
+# 自调用 lambda 函数
+print((lambda a, b: a + b)(2, 3))  # 5
 
-square = lambda x : x ** 2
+square = lambda x: x ** 2
 print(square(3))    # 9
-cube = lambda x : x ** 3
-print(cube(3))    # 27
+cube = lambda x: x ** 3
+print(cube(3))      # 27
 
-# Multiple variables
+# 多个变量
 multiple_variable = lambda a, b, c: a ** 2 - 3 * b + 4 * c
-print(multiple_variable(5, 5, 3)) # 22
+print(multiple_variable(5, 5, 3))  # 22
 ```
 
-### Lambda Function Inside Another Function
+### Lambda 函数在另一个函数中
 
-Using a lambda function inside another function.
+在另一个函数中使用 lambda 函数。
 
 ```py
 def power(x):
-    return lambda n : x ** n
+    return lambda n: x ** n
 
-cube = power(2)(3)   # function power now need 2 arguments to run, in separate rounded brackets
+cube = power(2)(3)   # 函数 power 现在需要两个单独的括号中的参数
 print(cube)          # 8
-two_power_of_five = power(2)(5) 
+two_power_of_five = power(2)(5)
 print(two_power_of_five)  # 32
 ```
 
-🌕 Keep up the good work. Keep the momentum going, the sky is the limit! You have just completed day 13 challenges and you are 13 steps a head in to your way to greatness. Now do some exercises for your brain and muscles.
+🌕 继续保持良好的工作。保持动力，天空才是你的极限！你已经完成了第 13 天的挑战，你已经向伟大的目标迈出了 13 步。现在为你的大脑和肌肉来做一些练习。
 
-## 💻 Exercises: Day 13
+## 💻 练习: 第 13 天
 
-1. Filter only negative and zero in the list using list comprehension
+1. 使用列表推导式过滤出列表中的负数和零：
    ```py
    numbers = [-4, -3, -2, -1, 0, 2, 4, 6]
    ```
-2. Flatten the following list of lists of lists to a one dimensional list :
+2. 将以下列表中的列表展平为一维列表：
 
    ```py
-   list_of_lists =[[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+   list_of_lists = [[[1, 2, 3]], [[4, 5, 6]], [[7, 8, 9]]]
 
-   output
+   输出:
    [1, 2, 3, 4, 5, 6, 7, 8, 9]
    ```
 
-3. Using list comprehension create the following list of tuples:
+3. 使用列表推导式创建以下元组列表：
    ```py
    [(0, 1, 0, 0, 0, 0, 0),
    (1, 1, 1, 1, 1, 1, 1),
@@ -182,28 +181,28 @@ print(two_power_of_five)  # 32
    (9, 1, 9, 81, 729, 6561, 59049),
    (10, 1, 10, 100, 1000, 10000, 100000)]
    ```
-4. Flatten the following list to a new list:
+4. 将以下列表展平成一个新列表：
    ```py
-   countries = [[('Finland', 'Helsinki')], [('Sweden', 'Stockholm')], [('Norway', 'Oslo')]]
-   output:
-   [['FINLAND','FIN', 'HELSINKI'], ['SWEDEN', 'SWE', 'STOCKHOLM'], ['NORWAY', 'NOR', 'OSLO']]
+   countries = [[('芬兰', '赫尔辛基')], [('瑞典', '斯德哥尔摩')], [('挪威', '奥斯陆')]]
+   输出:
+   [['芬兰', '汇编', '赫尔辛基'], ['瑞典', 'SWE', '斯德哥尔摩'], ['挪威', 'NOR', '奥斯陆']]
    ```
-5. Change the following list to a list of dictionaries:
+5. 将以下列表转换为字典列表：
    ```py
-   countries = [[('Finland', 'Helsinki')], [('Sweden', 'Stockholm')], [('Norway', 'Oslo')]]
-   output:
-   [{'country': 'FINLAND', 'city': 'HELSINKI'},
-   {'country': 'SWEDEN', 'city': 'STOCKHOLM'},
-   {'country': 'NORWAY', 'city': 'OSLO'}]
+   countries = [[('芬兰', '赫尔辛基')], [('瑞典', '斯德哥尔摩')], [('挪威', '奥斯陆')]]
+   输出:
+   [{'国家': '芬兰', '城市': '赫尔辛基'},
+   {'国家': '瑞典', '城市': '斯德哥尔摩'},
+   {'国家': '挪威', '城市': '奥斯陆'}]
    ```
-6. Change the following list of lists to a list of concatenated strings:
+6. 将以下列表转换为连接字符串的列表：
    ```py
    names = [[('Asabeneh', 'Yetayeh')], [('David', 'Smith')], [('Donald', 'Trump')], [('Bill', 'Gates')]]
-   output
-   ['Asabeneh Yetaeyeh', 'David Smith', 'Donald Trump', 'Bill Gates']
+   输出:
+   ['Asabeneh Yetayeh', 'David Smith', 'Donald Trump', 'Bill Gates']
    ```
-7. Write a lambda function which can solve a slope or y-intercept of linear functions.
+7. 编写一个 lambda 函数，可以求解线性函数的斜率或 y 截距。
 
-🎉 CONGRATULATIONS ! 🎉
+🎉 祝贺你！🎉
 
-[<< Day 12](../12_Day_Modules/12_modules.md) | [Day 14>>](../14_Day_Higher_order_functions/14_higher_order_functions.md)
+[<< 第 12 天](../12_Day_Modules/12_modules.md) | [第 14 天 >>](../14_Day_Higher_order_functions/14_higher_order_functions.md)

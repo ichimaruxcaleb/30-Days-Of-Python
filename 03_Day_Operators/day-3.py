@@ -107,7 +107,7 @@ print('True or False:', True or False)
 
 # 另一种比较方式
 # True - 因为两者的值相同
-# 不建议再使用 is，因为is是比较两个对象的应用引用地址是否相同
+# 不建议再使用 is，因为最新版本is是比较两个对象的应用引用地址是否相同
 print('1 is 1', 1 is 1)
 print('1 is not 2', 1 is not 2)           # True - 因为 1 不是 2
 print('A in Asabeneh', 'A' in 'Asabeneh')  # True - 字符串中包含 A

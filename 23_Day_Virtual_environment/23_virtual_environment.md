@@ -1,91 +1,74 @@
-<div align="center">
-  <h1> 30 Days Of Python: Day 23 - Virtual Environment </h1>
-  <a class="header-badge" target="_blank" href="https://www.linkedin.com/in/asabeneh/">
-  <img src="https://img.shields.io/badge/style--5eba00.svg?label=LinkedIn&logo=linkedin&style=social">
-  </a>
-  <a class="header-badge" target="_blank" href="https://twitter.com/Asabeneh">
-  <img alt="Twitter Follow" src="https://img.shields.io/twitter/follow/asabeneh?style=social">
-  </a>
+# 30天Python编程挑战：第23天 - 虚拟环境
 
-<sub>Author:
-<a href="https://www.linkedin.com/in/asabeneh/" target="_blank">Asabeneh Yetayeh</a><br>
-<small> Second Edition: July, 2021</small>
-</sub>
-</div>
+- [第23天](#-第23天)
+  - [设置虚拟环境](#设置虚拟环境)
+  - [💻 练习：第23天](#-练习第23天)
 
-[<< Day 22](../22_Day_Web_scraping/22_web_scraping.md) | [Day 24 >>](../24_Day_Statistics/24_statistics.md)
+# 📘 第23天
 
-![30DaysOfPython](../images/30DaysOfPython_banner3@2x.png)
+## 设置虚拟环境
 
-- [📘 Day 23](#-day-23)
-  - [Setting up Virtual Environments](#setting-up-virtual-environments)
-  - [💻 Exercises: Day 23](#-exercises-day-23)
-
-# 📘 Day 23
-
-## Setting up Virtual Environments
-
-To start with project, it would be better to have a virtual environment. Virtual environment can help us to create an isolated or separate environment. This will help us to avoid conflicts in dependencies across projects. If you write pip freeze on your terminal you will see all the installed packages on your computer. If we use virtualenv, we will access only packages which are specific for that project. Open your terminal and install virtualenv
+开始项目时，最好有一个虚拟环境。虚拟环境可以帮助我们创建一个隔离或独立的环境。这将有助于避免不同项目之间的依赖冲突。如果你在终端上输入pip freeze，你将看到计算机上安装的所有包。如果我们使用virtualenv，我们将只能访问特定于该项目的包。打开你的终端并安装virtualenv：
 
 ```sh
 asabeneh@Asabeneh:~$ pip install virtualenv
 ```
 
-Inside the 30DaysOfPython folder create a flask_project folder.
+在30DaysOfPython文件夹内创建一个flask_project文件夹。
 
-After installing the virtualenv package go to your project folder and create a virtual env by writing:
+安装virtualenv包后，进入项目文件夹并通过以下命令创建虚拟环境：
 
-For Mac/Linux:
+对于Mac/Linux：
 ```sh
-asabeneh@Asabeneh:~/Desktop/30DaysOfPython/flask_project\$ virtualenv venv
-
+asabeneh@Asabeneh:~/Desktop/30DaysOfPython/flask_project$ virtualenv venv
 ```
 
-For Windows:
+对于Windows：
 ```sh
 C:\Users\User\Documents\30DaysOfPython\flask_project>python -m venv venv
 ```
 
-I prefer to call the new project venv, but feel free to name it differently. Let us check if the the venv was created by using ls (or dir for windows command prompt) command.
+我喜欢将新项目称为venv，但你可以随意命名。让我们使用ls（或Windows命令提示符的dir）命令检查venv是否已创建。
 
 ```sh
 asabeneh@Asabeneh:~/Desktop/30DaysOfPython/flask_project$ ls
 venv/
 ```
 
-Let us activate the virtual environment by writing the following command at our project folder.
+让我们通过在项目文件夹中编写以下命令来激活虚拟环境。
 
-For Mac/Linux:
+对于Mac/Linux：
 ```sh
 asabeneh@Asabeneh:~/Desktop/30DaysOfPython/flask_project$ source venv/bin/activate
 ```
-Activation of the virtual environment in Windows may very on Windows Power shell and git bash. 
 
-For Windows Power Shell:
+Windows上虚拟环境的激活可能因Windows PowerShell和git bash而异。
+
+对于Windows PowerShell：
 ```sh
 C:\Users\User\Documents\30DaysOfPython\flask_project> venv\Scripts\activate
 ```
 
-For Windows Git bash:
+对于Windows Git bash：
 ```sh
 C:\Users\User\Documents\30DaysOfPython\flask_project> venv\Scripts\. activate
 ```
 
-After you write the activation command, your project directory will start with venv. See the example below.
+输入激活命令后，你的项目目录将以venv开头。请参见下面的示例。
 
 ```sh
 (venv) asabeneh@Asabeneh:~/Desktop/30DaysOfPython/flask_project$
 ```
 
-Now, lets check the available packages in this project by writing pip freeze. You will not see any packages.
+现在，让我们通过输入pip freeze来检查这个项目中可用的包。你不会看到任何包。
 
-We are going to do a small flask project so let us install flask package to this project.
+我们将做一个小型flask项目，所以让我们为这个项目安装flask包。
 
 ```sh
 (venv) asabeneh@Asabeneh:~/Desktop/30DaysOfPython/flask_project$ pip install Flask
 ```
 
-Now, let us write pip freeze to see a list of installed packages in the project:
+现在，让我们输入pip freeze查看项目中已安装的包列表：
 
 ```sh
 (venv) asabeneh@Asabeneh:~/Desktop/30DaysOfPython/flask_project$ pip freeze
@@ -97,18 +80,18 @@ MarkupSafe==1.1.1
 Werkzeug==0.16.0
 ```
 
-When you finish you should dactivate active project using _deactivate_.
+完成后，你应该使用_deactivate_来关闭活动项目。
 
 ```sh
 (venv) asabeneh@Asabeneh:~/Desktop/30DaysOfPython$ deactivate
 ```
 
-The necessary modules to work with flask are installed. Now, your project directory is ready for a flask project. You should include the venv to your .gitignore file not to push it to github.
+使用flask所需的模块已经安装好了。现在，你的项目目录已经准备好用于flask项目。你应该将venv包含在.gitignore文件中，以避免将其推送到GitHub。
 
-## 💻 Exercises: Day 23
+## 💻 练习：第23天
 
-1. Create a project directory with a virtual environment based on the example given above.
+1. 根据上面给出的示例创建一个带有虚拟环境的项目目录。
 
-🎉 CONGRATULATIONS ! 🎉
+🎉 恭喜！🎉
 
-[<< Day 22](../22_Day_Web_scraping/22_web_scraping.md) | [Day 24 >>](../24_Day_Statistics/24_statistics.md)
+[<< 第 22 天](../22_Day_Web_scraping/22_web_scraping.md) | [第 24 天 >>](../24_Day_Statistics/24_statistics.md) 

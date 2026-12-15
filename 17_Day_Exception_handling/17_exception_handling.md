@@ -1,158 +1,140 @@
-<div align="center">
-  <h1> 30 Days Of Python: Day 17 - Exception Handling </h1>
-  <a class="header-badge" target="_blank" href="https://www.linkedin.com/in/asabeneh/">
-  <img src="https://img.shields.io/badge/style--5eba00.svg?label=LinkedIn&logo=linkedin&style=social">
-  </a>
-  <a class="header-badge" target="_blank" href="https://twitter.com/Asabeneh">
-  <img alt="Twitter Follow" src="https://img.shields.io/twitter/follow/asabeneh?style=social">
-  </a>
+# 30天Python编程挑战：第17天 - 异常处理
 
-  <sub>Author:
-  <a href="https://www.linkedin.com/in/asabeneh/" target="_blank">Asabeneh Yetayeh</a><br>
-  <small> Second Edition: July, 2021</small>
-  </sub>
-</div>
-
-[<< Day 16](../16_Day_Python_date_time/16_python_datetime.md) | [Day 18 >>](../18_Day_Regular_expressions/18_regular_expressions.md)
-
-![30DaysOfPython](../images/30DaysOfPython_banner3@2x.png)
-
-- [📘 Day 17](#-day-17)
-  - [Exception Handling](#exception-handling)
-  - [Packing and Unpacking Arguments in Python](#packing-and-unpacking-arguments-in-python)
-    - [Unpacking](#unpacking)
-      - [Unpacking Lists](#unpacking-lists)
-      - [Unpacking Dictionaries](#unpacking-dictionaries)
-    - [Packing](#packing)
-    - [Packing Lists](#packing-lists)
-      - [Packing Dictionaries](#packing-dictionaries)
-  - [Spreading in Python](#spreading-in-python)
-  - [Enumerate](#enumerate)
+- [第17天](#-第17天)
+  - [异常处理](#异常处理)
+  - [Python中的打包和解包参数](#python中的打包和解包参数)
+    - [解包](#解包)
+      - [解包列表](#解包列表)
+      - [解包字典](#解包字典)
+    - [打包](#打包)
+    - [打包列表](#打包列表)
+      - [打包字典](#打包字典)
+  - [Python中的展开](#python中的展开)
+  - [枚举](#枚举)
   - [Zip](#zip)
-  - [Exercises: Day 17](#exercises-day-17)
+  - [练习：第17天](#练习第17天)
 
-# 📘 Day 17
+# 📘 第17天
 
-## Exception Handling
+## 异常处理
 
-Python uses _try_ and _except_ to handle errors gracefully. A graceful exit (or graceful handling) of errors is a simple programming idiom - a program detects a serious error condition and "exits gracefully", in a controlled manner as a result. Often the program prints a descriptive error message to a terminal or log as part of the graceful exit, this makes our application more robust. The cause of an exception is often external to the program itself. An example of exceptions could be an incorrect input, wrong file name, unable to find a file, a malfunctioning IO device. Graceful handling of errors prevents our applications from crashing.
+Python使用 _try_ 和 _except_ 优雅地处理错误。优雅的退出（或优雅的错误处理）是一种简单的编程习惯 - 程序检测到严重的错误条件并"优雅地退出"，即以受控的方式处理结果。通常，程序会在优雅退出时向终端或日志打印描述性错误消息，这使我们的应用程序更加健壮。异常的原因通常是程序本身之外的因素，例如错误的输入、错误的文件名、找不到文件、IO设备故障等。优雅的错误处理可以防止我们的应用程序崩溃。
 
-We have covered the different Python _error_ types in the previous section. If we use _try_ and _except_ in our program, then it will not raise errors in those blocks.
+我们在前一部分已经介绍了不同类型的Python _错误_。如果我们在程序中使用 _try_ 和 _except_，那么这些块中就不会引发错误。
 
 ![Try and Except](../images/try_except.png)
 
 ```py
 try:
-    code in this block if things go well
+    # 如果一切正常，执行这个块中的代码
 except:
-    code in this block run if things go wrong
+    # 如果出错，执行这个块中的代码
 ```
 
-**Example:**
+**示例：**
 
 ```py
 try:
     print(10 + '5')
 except:
-    print('Something went wrong')
+    print('出现了一些错误')
 ```
 
-In the example above the second operand is a string. We could change it to float or int to add it with the number to make it work. But without any changes, the second block, _except_, will be executed.
+在上面的例子中，第二个操作数是一个字符串。我们可以将其更改为float或int，使其能够与数字相加。但如果不做任何更改，第二个块 _except_ 将被执行。
 
-**Example:**
+**示例：**
 
 ```py
 try:
-    name = input('Enter your name:')
-    year_born = input('Year you were born:')
+    name = input('输入你的名字:')
+    year_born = input('你出生的年份:')
     age = 2019 - year_born
-    print(f'You are {name}. And your age is {age}.')
+    print(f'你是{name}. 你的年龄是{age}.')
 except:
-    print('Something went wrong')
+    print('出现了一些错误')
 ```
 
 ```sh
-Something went wrong
+出现了一些错误
 ```
 
-In the above example, the exception block will run and we do not know exactly the problem. To analyze the problem, we can use the different error types with except.
+在上面的例子中，异常块将运行，但我们不知道具体的问题是什么。为了分析问题，我们可以使用不同的错误类型配合except。
 
-In the following example, it will handle the error and will also tell us the kind of error raised.
+在下面的例子中，它将处理错误，并且告诉我们引发了什么类型的错误。
 
 ```py
 try:
-    name = input('Enter your name:')
-    year_born = input('Year you were born:')
+    name = input('输入你的名字:')
+    year_born = input('你出生的年份:')
     age = 2019 - year_born
-    print(f'You are {name}. And your age is {age}.')
+    print(f'你是{name}. 你的年龄是{age}.')
 except TypeError:
-    print('Type error occured')
+    print('发生了类型错误')
 except ValueError:
-    print('Value error occured')
+    print('发生了值错误')
 except ZeroDivisionError:
-    print('zero division error occured')
+    print('发生了除零错误')
 ```
 
 ```sh
-Enter your name:Asabeneh
-Year you born:1920
-Type error occured
+输入你的名字:Asabeneh
+你出生的年份:1920
+发生了类型错误
 ```
 
-In the code above the output is going to be _TypeError_.
-Now, let's add an additional block:
+在上述代码中，输出将是 _TypeError_。
+现在，让我们添加一个额外的块：
 
 ```py
 try:
-    name = input('Enter your name:')
-    year_born = input('Year you born:')
+    name = input('输入你的名字:')
+    year_born = input('你出生的年份:')
     age = 2019 - int(year_born)
-    print(f'You are {name}. And your age is {age}.')
+    print(f'你是{name}. 你的年龄是{age}.')
 except TypeError:
-    print('Type error occur')
+    print('发生了类型错误')
 except ValueError:
-    print('Value error occur')
+    print('发生了值错误')
 except ZeroDivisionError:
-    print('zero division error occur')
+    print('发生了除零错误')
 else:
-    print('I usually run with the try block')
+    print('我通常与try块一起运行')
 finally:
-    print('I alway run.')
+    print('我总是运行。')
 ```
 
 ```sh
-Enter your name:Asabeneh
-Year you born:1920
-You are Asabeneh. And your age is 99.
-I usually run with the try block
-I alway run.
+输入你的名字:Asabeneh
+你出生的年份:1920
+你是Asabeneh. 你的年龄是99.
+我通常与try块一起运行
+我总是运行。
 ```
 
-It is also shorten the above code as follows:
+也可以将上述代码简化如下：
 
 ```py
 try:
-    name = input('Enter your name:')
-    year_born = input('Year you born:')
+    name = input('输入你的名字:')
+    year_born = input('你出生的年份:')
     age = 2019 - int(year_born)
-    print(f'You are {name}. And your age is {age}.')
+    print(f'你是{name}. 你的年龄是{age}.')
 except Exception as e:
     print(e)
-
 ```
 
-## Packing and Unpacking Arguments in Python
+## Python中的打包和解包参数
 
-We use two operators:
+我们使用两个操作符：
 
-- \* for tuples
-- \*\* for dictionaries
+- \* 用于元组
+- \*\* 用于字典
 
-Let us take as an example below. It takes only arguments but we have list. We can unpack the list and changes to argument.
+让我们看一个例子。假设函数只接受参数，但我们有一个列表。我们可以解包列表并将其转换为参数。
 
-### Unpacking
+### 解包
 
-#### Unpacking Lists
+#### 解包列表
 
 ```py
 def sum_of_five_nums(a, b, c, d, e):
@@ -162,7 +144,7 @@ lst = [1, 2, 3, 4, 5]
 print(sum_of_five_nums(lst)) # TypeError: sum_of_five_nums() missing 4 required positional arguments: 'b', 'c', 'd', and 'e'
 ```
 
-When we run the this code, it raises an error, because this function takes numbers (not a list) as arguments. Let us unpack/destructure the list.
+当我们运行这段代码时，会引发错误，因为这个函数接受数字（而不是列表）作为参数。让我们解包/解构这个列表。
 
 ```py
 def sum_of_five_nums(a, b, c, d, e):
@@ -172,18 +154,17 @@ lst = [1, 2, 3, 4, 5]
 print(sum_of_five_nums(*lst))  # 15
 ```
 
-We can also use unpacking in the range built-in function that expects a start and an end.
+我们也可以在内置的range函数中使用解包，该函数需要一个起始和结束参数。
 
 ```py
-numbers = range(2, 7)  # normal call with separate arguments
+numbers = range(2, 7)  # 正常调用，使用单独的参数
 print(list(numbers)) # [2, 3, 4, 5, 6]
 args = [2, 7]
-numbers = range(*args)  # call with arguments unpacked from a list
+numbers = range(*args)  # 使用从列表解包的参数调用
 print(numbers)      # [2, 3, 4, 5,6]
-
 ```
 
-A list or a tuple can also be unpacked like this:
+列表或元组也可以这样解包：
 
 ```py
 countries = ['Finland', 'Sweden', 'Norway', 'Denmark', 'Iceland']
@@ -194,20 +175,20 @@ one, *middle, last = numbers
 print(one, middle, last)      #  1 [2, 3, 4, 5, 6] 7
 ```
 
-#### Unpacking Dictionaries
+#### 解包字典
 
 ```py
 def unpacking_person_info(name, country, city, age):
-    return f'{name} lives in {country}, {city}. He is {age} year old.'
+    return f'{name}住在{country}的{city}。他{age}岁。'
 dct = {'name':'Asabeneh', 'country':'Finland', 'city':'Helsinki', 'age':250}
-print(unpacking_person_info(**dct)) # Asabeneh lives in Finland, Helsinki. He is 250 years old.
+print(unpacking_person_info(**dct)) # Asabeneh住在Finland的Helsinki。他250岁。
 ```
 
-### Packing
+### 打包
 
-Sometimes we never know how many arguments need to be passed to a python function. We can use the packing method to allow our function to take unlimited number or arbitrary number of arguments.
+有时候我们不知道需要向Python函数传递多少个参数。我们可以使用打包方法让我们的函数接受无限数量或任意数量的参数。
 
-### Packing Lists
+### 打包列表
 
 ```py
 def sum_all(*args):
@@ -219,13 +200,13 @@ print(sum_all(1, 2, 3))             # 6
 print(sum_all(1, 2, 3, 4, 5, 6, 7)) # 28
 ```
 
-#### Packing Dictionaries
+#### 打包字典
 
 ```py
 def packing_person_info(**kwargs):
-    # check the type of kwargs and it is a dict type
+    # 检查kwargs的类型，它是一个字典类型
     # print(type(kwargs))
-    # Printing dictionary items
+    # 打印字典项
     for key in kwargs:
         print(f"{key} = {kwargs[key]}")
     return kwargs
@@ -242,24 +223,20 @@ age = 250
 {'name': 'Asabeneh', 'country': 'Finland', 'city': 'Helsinki', 'age': 250}
 ```
 
-## Spreading in Python
+## Python中的展开
 
-Like in JavaScript, spreading is possible in Python. Let us check it in an example below:
+与JavaScript类似，Python中也可以进行展开操作。让我们通过下面的例子来看看：
 
 ```py
 lst_one = [1, 2, 3]
 lst_two = [4, 5, 6, 7]
 lst = [0, *lst_one, *lst_two]
 print(lst)          # [0, 1, 2, 3, 4, 5, 6, 7]
-country_lst_one = ['Finland', 'Sweden', 'Norway']
-country_lst_two = ['Denmark', 'Iceland']
-nordic_countries = [*country_lst_one, *country_lst_two]
-print(nordic_countries)  # ['Finland', 'Sweden', 'Norway', 'Denmark', 'Iceland']
 ```
 
-## Enumerate
+## 枚举
 
-If we are interested in an index of a list, we use _enumerate_ built-in function to get the index of each item in the list.
+如果我们对列表的索引感兴趣，我们使用enumerate内置函数。
 
 ```py
 for index, item in enumerate([20, 30, 40]):
@@ -267,19 +244,21 @@ for index, item in enumerate([20, 30, 40]):
 ```
 
 ```py
-countries = ['Finland', 'Sweden', 'Norway', 'Denmark', 'Iceland']
 for index, i in enumerate(countries):
+    print('hi')
     if i == 'Finland':
-        print(f'The country {i} has been found at index {index}')
+        print('国家 {i} 位于索引 {index}')
 ```
 
 ```sh
-The country Finland has been found at index 0.
+0 20
+1 30
+2 40
 ```
 
 ## Zip
 
-Sometimes we would like to combine lists when looping through them. See the example below:
+有时，我们可能需要将列表组合起来。看看以下示例：
 
 ```py
 fruits = ['banana', 'orange', 'mango', 'lemon', 'lime']                    
@@ -295,13 +274,12 @@ print(fruits_and_veges)
 [{'fruit': 'banana', 'veg': 'Tomato'}, {'fruit': 'orange', 'veg': 'Potato'}, {'fruit': 'mango', 'veg': 'Cabbage'}, {'fruit': 'lemon', 'veg': 'Onion'}, {'fruit': 'lime', 'veg': 'Carrot'}]
 ```
 
-🌕 You are determined. You are 17 steps a head to your way to greatness. Now do some exercises for your brain and muscles.
+## 练习：第17天
 
-## Exercises: Day 17
+1. 为名为 _countries_data.py_ 的文件中的数据创建一个名为 _countries.py_ 的函数。
+   - 创建一个函数，找出十大使用的语言
+   - 创建一个函数，找出十大人口最多的国家
 
-1. names = ['Finland', 'Sweden', 'Norway','Denmark','Iceland', 'Estonia','Russia']. Unpack the first five countries and store them in a variable nordic_countries, store Estonia and Russia in es, and ru respectively.
+🎉 恭喜！🎉
 
-
-🎉 CONGRATULATIONS ! 🎉
-
-[<< Day 16](../16_Day_Python_date_time/16_python_datetime.md) | [Day 18 >>](../18_Day_Regular_expressions/18_regular_expressions.md)
+[<< 第 16 天](../16_Day_Python_date_time/16_python_datetime.md) | [第 18 天 >>](../18_Day_Regular_expressions/18_regular_expressions.md) 

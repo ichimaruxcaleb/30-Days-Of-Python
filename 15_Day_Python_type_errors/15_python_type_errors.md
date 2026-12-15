@@ -1,5 +1,5 @@
 <div align="center">
-  <h1> 30 Days Of Python: Day 15 - Python Type Errors </h1>
+  <h1> 30天Python：第15天——Python类型错误 </h1>
   <a class="header-badge" target="_blank" href="https://www.linkedin.com/in/asabeneh/">
   <img src="https://img.shields.io/badge/style--5eba00.svg?label=LinkedIn&logo=linkedin&style=social">
   </a>
@@ -7,18 +7,21 @@
   <img alt="Twitter Follow" src="https://img.shields.io/twitter/follow/asabeneh?style=social">
   </a>
 
-  <sub>Author:
-  <a href="https://www.linkedin.com/in/asabeneh/" target="_blank">Asabeneh Yetayeh</a><br>
-  <small> Second Edition: July, 2021</small>
-  </sub>
+<sub>作者:
+<a href="https://www.linkedin.com/in/asabeneh/" target="_blank">Asabeneh Yetayeh</a>
+<br>
+<small> 第二版: 2021 年 7 月</small>
+</sub>
 
 </div>
+</div>
 
-[<< Day 14](../14_Day_Higher_order_functions/14_higher_order_functions.md) | [Day 16 >>](../16_Day_Python_date_time/16_python_datetime.md)
+[<< 第 14 天](../14_Day_Higher_order_functions/14_higher_order_functions.md) | [第 16 天 >>](../16_Day_Python_date_time/16_python_datetime.md)
 
 ![30DaysOfPython](../images/30DaysOfPython_banner3@2x.png)
-- [📘 Day 15](#-day-15)
-  - [Python Error Types](#python-error-types)
+
+- [📘 第 15 天](#-第15天)
+  - [Python 错误类型](#python错误类型)
     - [SyntaxError](#syntaxerror)
     - [NameError](#nameerror)
     - [IndexError](#indexerror)
@@ -29,19 +32,19 @@
     - [ImportError](#importerror)
     - [ValueError](#valueerror)
     - [ZeroDivisionError](#zerodivisionerror)
-  - [💻 Exercises: Day 15](#-exercises-day-15)
+  - [💻 练习: 第 15 天](#练习-第15天)
 
-# 📘 Day 15
+# 📘 第 15 天
 
-## Python Error Types
+## Python 错误类型
 
-When we write code it is common that we make a typo or some other common error. If our code fails to run, the Python interpreter will display a message, containing feedback with information on where the problem occurs and the type of an error. It will also sometimes gives us suggestions on a possible fix. Understanding different types of errors in programming languages will help us to debug our code quickly and also it makes us better at what we do.
+当我们编写代码时，很常见会打错字或出现其他一些常见错误。如果我们的代码不能运行，Python 解释器会显示一条信息，包含关于问题发生在哪里以及错误类型的反馈信息。它有时还会给我们提供可能的修复建议。理解编程语言中的不同类型的错误将有助于我们快速调试代码，同时也会使我们在工作中变得更优秀。
 
-Let us see the most common error types one by one. First let us open our Python interactive shell. Go to your you computer terminal and write 'python'. The python interactive shell will be opened.
+让我们逐个来看最常见的错误类型。首先让我们打开 Python 交互式 Shell。打开电脑终端，输入‘python’，将会打开 Python 交互式 Shell。
 
 ### SyntaxError
 
-**Example 1: SyntaxError**
+**示例 1: SyntaxError**
 
 ```py
 asabeneh@Asabeneh:~$ python
@@ -56,7 +59,7 @@ SyntaxError: Missing parentheses in call to 'print'. Did you mean print('hello w
 >>>
 ```
 
-As you can see we made a syntax error because we forgot to enclose the string with parenthesis and Python already suggests the solution. Let us fix it.
+如你所见，我们犯了一个语法错误，因为我们忘了用括号包裹字符串，Python 已经建议了解决办法。让我们修复它。
 
 ```py
 asabeneh@Asabeneh:~$ python
@@ -73,11 +76,11 @@ hello world
 >>>
 ```
 
-The error was a _SyntaxError_. After the fix our code was executed without a hitch. Let see more error types.
+错误类型是*SyntaxError*。修复之后我们的代码顺利执行了。让我们看看更多的错误类型。
 
 ### NameError
 
-**Example 1: NameError**
+**示例 1: NameError**
 
 ```py
 asabeneh@Asabeneh:~$ python
@@ -91,7 +94,7 @@ NameError: name 'age' is not defined
 >>>
 ```
 
-As you can see from the message above, name age is not defined. Yes, it is true that we did not define an age variable but we were trying to print it out as if we had had declared it. Now, lets fix this by declaring it and assigning with a value.
+如你所见，消息显示年龄变量未定义。确实，我们没有定义年龄变量，但我们试图打印它。现在，让我们通过定义并赋值它来修复它。
 
 ```py
 asabeneh@Asabeneh:~$ python
@@ -108,11 +111,11 @@ NameError: name 'age' is not defined
 >>>
 ```
 
-The type of error was a _NameError_. We debugged the error by defining the variable name.
+错误类型是*NameError*。我们通过定义变量名调试了错误。
 
 ### IndexError
 
-**Example 1: IndexError**
+**示例 1: IndexError**
 
 ```py
 asabeneh@Asabeneh:~$ python
@@ -127,11 +130,11 @@ IndexError: list index out of range
 >>>
 ```
 
-In the example above, Python raised an _IndexError_, because the list has only indexes from 0 to 4 , so it was out of range.
+在上面的例子中，Python 引发了 IndexError，因为列表只有 0 到 4 的索引，因此超出了范围。
 
 ### ModuleNotFoundError
 
-**Example 1: ModuleNotFoundError**
+**示例 1: ModuleNotFoundError**
 
 ```py
 asabeneh@Asabeneh:~$ python
@@ -145,7 +148,7 @@ ModuleNotFoundError: No module named 'maths'
 >>>
 ```
 
-In the example above, I added an extra s to math deliberately and _ModuleNotFoundError_ was raised. Lets fix it by removing the extra s from math.
+在上面的例子中，我故意在 math 后面多加了一个 s，所以引发了*ModuleNotFoundError*。让我们通过去掉多余的 s 来修复它。
 
 ```py
 asabeneh@Asabeneh:~$ python
@@ -160,11 +163,11 @@ ModuleNotFoundError: No module named 'maths'
 >>>
 ```
 
-We fixed it, so let's use some of the functions from the math module.
+我们修复了它，让我们使用 math 模块中的一些函数。
 
 ### AttributeError
 
-**Example 1: AttributeError**
+**示例 1: AttributeError**
 
 ```py
 asabeneh@Asabeneh:~$ python
@@ -172,8 +175,9 @@ Python 3.9.6 (default, Jun 28 2021, 15:26:21)
 [Clang 11.0.0 (clang-1100.0.33.8)] on darwin
 Type "help", "copyright", "credits" or "license" for more information.
 >>> import maths
-Traceback (most recent call last):
-  File "<stdin>", line 1, in <module>
+Traceback (最
+澘會末呼つはゃす尽ﾙル귀행세뿌府ぐ
+<|vq_10375|>  File "<stdin>", line 1, in <module>
 ModuleNotFoundError: No module named 'maths'
 >>> import math
 >>> math.PI
@@ -183,7 +187,7 @@ AttributeError: module 'math' has no attribute 'PI'
 >>>
 ```
 
-As you can see, I made a mistake again! Instead of pi, I tried to call a PI constant from maths module. It raised an attribute error, it means, that the attribute does not exist in the module. Lets fix it by changing from PI to pi.
+如你所见，我又犯了一个错误！我试图从 math 模块调用 PI 函数，但实际上它是 pi。它引发了属性错误，意味着该函数在模块中不存在。让我们通过将 PI 改为 pi 来修复它。
 
 ```py
 asabeneh@Asabeneh:~$ python
@@ -204,11 +208,11 @@ AttributeError: module 'math' has no attribute 'PI'
 >>>
 ```
 
-Now, when we call pi from the math module we got the result.
+现在，当我们从 math 模块调用 pi 时得到了结果。
 
 ### KeyError
 
-**Example 1: KeyError**
+**示例 1: KeyError**
 
 ```py
 asabeneh@Asabeneh:~$ python
@@ -225,7 +229,7 @@ KeyError: 'county'
 >>>
 ```
 
-As you can see, there was a typo in the key used to get the dictionary value. so, this is a key error and the fix is quite straight forward. Let's do this!
+如你所见，用于获取字典值的键存在拼写错误。这是一个 key error，修复非常简单。让我们做一下！
 
 ```py
 asabeneh@Asabeneh:~$ python
@@ -244,11 +248,11 @@ KeyError: 'county'
 >>>
 ```
 
-We debugged the error, our code ran and we got the value.
+我们调试了错误，代码运行并获取了值。
 
 ### TypeError
 
-**Example 1: TypeError**
+**示例 1: TypeError**
 
 ```py
 asabeneh@Asabeneh:~$ python
@@ -262,7 +266,7 @@ TypeError: unsupported operand type(s) for +: 'int' and 'str'
 >>>
 ```
 
-In the example above, a TypeError is raised because we cannot add a number to a string. First solution would be to convert the string to int or float. Another solution would be converting the number to a string (the result then would be '43'). Let us follow the first fix.
+在上面的例子中，引发了 TypeError，因为我们不能将数字和字符串相加。第一个解决方法是将字符串转换为 int 或 float。另一种解决方法是将数字转换为字符串（结果将是'43'）。让我们跟随第一种解决方案。
 
 ```py
 asabeneh@Asabeneh:~$ python
@@ -280,11 +284,11 @@ TypeError: unsupported operand type(s) for +: 'int' and 'str'
 >>>
 ```
 
-Error removed and we got the result we expected.
+错误消除，我们得到了期望的结果。
 
 ### ImportError
 
-**Example 1: TypeError**
+**示例 1: TypeError**
 
 ```py
 asabeneh@Asabeneh:~$ python
@@ -298,7 +302,7 @@ ImportError: cannot import name 'power' from 'math'
 >>>
 ```
 
-There is no function called power in the math module, it goes with a different name: _pow_. Let's correct it:
+数学模块中没有函数叫做 power，它是以另一个名字存在: _pow_。让我们纠正它：
 
 ```py
 asabeneh@Asabeneh:~$ python
@@ -329,7 +333,7 @@ ValueError: invalid literal for int() with base 10: '12a'
 >>>
 ```
 
-In this case we cannot change the given string to a number, because of the 'a' letter in it.
+在这种情况下，我们无法将给定字符串更改为数字，因为它包含了'a'字母。
 
 ### ZeroDivisionError
 
@@ -345,17 +349,17 @@ ZeroDivisionError: division by zero
 >>>
 ```
 
-We cannot divide a number by zero.
+我们不能将一个数除以零。
 
-We have covered some of the python error types, if you want to check more about it check the python documentation about python error types.
-If you are good at reading the error types, then you will be able to fix your bugs fast and you will also become a better programmer.
+我们已经涵盖了一些 Python 错误类型，如果你想了解更多，请查看 Python 文档中的 Python 错误类型。
+如果你能够很好地阅读错误类型，你将能够快速修复你的 bug，并且你也会成为一个更优秀的程序员。
 
-🌕 You are excelling. You made it to half way to your way to greatness. Now do some exercises for your brain and for your muscle.
+🌕 你正在不断进步。你已经走到了通往卓越的半程。现在来一些锻炼大脑和肌肉的练习吧。
 
-## 💻 Exercises: Day 15
+## 💻 练习: 第 15 天
 
-1. Open you python interactive shell and try all the examples covered in this section.
+1. 打开你 Python 的交互式 Shell，尝试本节中涵盖的所有示例。
 
-🎉 CONGRATULATIONS ! 🎉
+🎉 恭喜！ 🎉
 
-[<< Day 14](../14_Day_Higher_order_functions/14_higher_order_functions.md) | [Day 16 >>](../16_Day_Python_date_time/16_python_datetime.md)
+[<< 第 14 天](../14_Day_Higher_order_functions/14_higher_order_functions.md) | [第 16 天 >>](../16_Day_Python_date_time/16_python_datetime.md)

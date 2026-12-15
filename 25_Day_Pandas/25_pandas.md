@@ -1,114 +1,96 @@
-<div align="center">
-  <h1> 30 Days Of Python: Day 25 - Pandas </h1>
-  <a class="header-badge" target="_blank" href="https://www.linkedin.com/in/asabeneh/">
-  <img src="https://img.shields.io/badge/style--5eba00.svg?label=LinkedIn&logo=linkedin&style=social">
-  </a>
-  <a class="header-badge" target="_blank" href="https://twitter.com/Asabeneh">
-  <img alt="Twitter Follow" src="https://img.shields.io/twitter/follow/asabeneh?style=social">
-  </a>
+# 30天Python编程挑战：第25天 - Pandas
 
-  <sub>Author:
-  <a href="https://www.linkedin.com/in/asabeneh/" target="_blank">Asabeneh Yetayeh</a><br>
-  <small>Second Edition: July, 2021</small>
-  </sub>
-
-</div>
-
-[<< Day 24](../24_Day_Statistics/24_statistics.md) | [Day 26 >>](../26_Day_Python_web/26_python_web.md)
-
-![30DaysOfPython](../images/30DaysOfPython_banner3@2x.png)
-
-- [📘 Day 25](#-day-25)
+- [第25天](#-第25天)
   - [Pandas](#pandas)
-    - [Installing Pandas](#installing-pandas)
-    - [Importing Pandas](#importing-pandas)
-    - [Creating Pandas Series with Default Index](#creating-pandas-series-with-default-index)
-    - [Creating  Pandas Series with custom index](#creating--pandas-series-with-custom-index)
-    - [Creating Pandas Series from a Dictionary](#creating-pandas-series-from-a-dictionary)
-    - [Creating a Constant Pandas Series](#creating-a-constant-pandas-series)
-    - [Creating a  Pandas Series Using Linspace](#creating-a--pandas-series-using-linspace)
-  - [DataFrames](#dataframes)
-    - [Creating DataFrames from List of Lists](#creating-dataframes-from-list-of-lists)
-    - [Creating DataFrame Using Dictionary](#creating-dataframe-using-dictionary)
-    - [Creating DataFrames from a List of Dictionaries](#creating-dataframes-from-a-list-of-dictionaries)
-  - [Reading CSV File Using Pandas](#reading-csv-file-using-pandas)
-    - [Data Exploration](#data-exploration)
-  - [Modifying a DataFrame](#modifying-a-dataframe)
-    - [Creating a DataFrame](#creating-a-dataframe)
-    - [Adding a New Column](#adding-a-new-column)
-    - [Modifying column values](#modifying-column-values)
-    - [Formatting DataFrame columns](#formatting-dataframe-columns)
-  - [Checking data types of Column values](#checking-data-types-of-column-values)
-    - [Boolean Indexing](#boolean-indexing)
-  - [Exercises: Day 25](#exercises-day-25)
-
-# 📘 Day 25
+    - [安装Pandas](#安装pandas)
+    - [导入Pandas](#导入pandas)
+    - [使用默认索引创建Pandas系列](#使用默认索引创建pandas系列)
+    - [使用自定义索引创建Pandas系列](#使用自定义索引创建pandas系列)
+    - [从字典创建Pandas系列](#从字典创建pandas系列)
+    - [创建常量Pandas系列](#创建常量pandas系列)
+    - [使用Linspace创建Pandas系列](#使用linspace创建pandas系列)
+  - [数据框（DataFrames）](#数据框dataframes)
+    - [从列表的列表创建数据框](#从列表的列表创建数据框)
+    - [使用字典创建数据框](#使用字典创建数据框)
+    - [从字典列表创建数据框](#从字典列表创建数据框)
+  - [使用Pandas读取CSV文件](#使用pandas读取csv文件)
+    - [数据探索](#数据探索)
+  - [修改数据框](#修改数据框)
+    - [创建数据框](#创建数据框)
+    - [添加新列](#添加新列)
+    - [修改列值](#修改列值)
+    - [格式化数据框列](#格式化数据框列)
+  - [检查列值的数据类型](#检查列值的数据类型)
+    - [布尔索引](#布尔索引)
+  - [练习：第25天](#练习第25天)
+  
+# 📘 第25天
 
 ## Pandas
 
-Pandas is an open source, high-performance, easy-to-use data structures and data analysis tools for the Python programming language.
-Pandas adds data structures and tools designed to work with table-like data which is *Series* and *Data Frames*.
-Pandas provides tools for data manipulation:
+Pandas是一个开源的、高性能的、易于使用的Python编程语言数据结构和数据分析工具。
+Pandas添加了设计用于处理表格数据的数据结构和工具，这些数据结构是*系列（Series）*和*数据框（Data Frames）*。
+Pandas提供了用于数据操作的工具：
 
-- reshaping
-- merging
-- sorting
-- slicing
-- aggregation
-- imputation.
-If you are using anaconda, you do not have install pandas.
+- 重塑
+- 合并
+- 排序
+- 切片
+- 聚合
+- 插补
+如果你使用的是anaconda，则不必安装pandas。
 
-### Installing Pandas
+### 安装Pandas
 
-For Mac:
+对于Mac：
 ```py
 pip install conda
 conda install pandas
 ```
 
-For Windows:
+对于Windows：
 ```py
 pip install conda
 pip install pandas
 ```
 
-Pandas data structure is based on *Series* and *DataFrames*.
+Pandas数据结构基于*系列（Series）*和*数据框（DataFrames）*。
 
-A *series* is a *column* and a DataFrame is a *multidimensional table* made up of collection of *series*. In order to create a pandas series we should use numpy to create a one dimensional arrays or a python list.
-Let us see an example of a series:
+*系列*是一个*列*，而数据框是由*系列*集合组成的*多维表*。为了创建pandas系列，我们应该使用numpy创建一维数组或Python列表。
+让我们看一个系列的例子：
 
-Names Pandas Series
+名称Pandas系列
 
-![pandas series](../images/pandas-series-1.png)
+![pandas series](../images/pandas-series-1.png) 
 
-Countries Series
+国家系列
 
-![pandas series](../images/pandas-series-2.png)
+![pandas series](../images/pandas-series-2.png) 
 
-Cities Series
+城市系列
 
 ![pandas series](../images/pandas-series-3.png)
 
-As you can see, pandas series is just one column of data. If we want to have multiple columns we use data frames. The example below shows pandas DataFrames.
+如你所见，pandas系列只是一列数据。如果我们想要有多列，我们使用数据框。下面的例子显示了pandas数据框。
 
-Let us see, an example of a pandas data frame:
+让我们看一个pandas数据框的例子：
 
 ![Pandas data frame](../images/pandas-dataframe-1.png)
 
-Data frame is a collection of rows and columns. Look at the table below; it has many more columns than the example above:
+数据框是行和列的集合。看看下面的表格；它比上面的例子有更多的列：
 
 ![Pandas data frame](../images/pandas-dataframe-2.png)
 
-Next, we will see how to import pandas and how to create Series and DataFrames using pandas
+接下来，我们将看到如何导入pandas以及如何使用pandas创建系列和数据框
 
-### Importing Pandas
+### 导入Pandas
 
 ```python
-import pandas as pd # importing pandas as pd
-import numpy  as np # importing numpy as np
+import pandas as pd # 将pandas导入为pd
+import numpy  as np # 将numpy导入为np
 ```
 
-### Creating Pandas Series with Default Index
+### 使用默认索引创建Pandas系列
 
 ```python
 nums = [1, 2, 3, 4,5]
@@ -117,15 +99,15 @@ print(s)
 ```
 
 ```sh
-    0    1
-    1    2
-    2    3
-    3    4
-    4    5
-    dtype: int64
+0    1
+1    2
+2    3
+3    4
+4    5
+dtype: int64
 ```
 
-### Creating  Pandas Series with custom index
+### 使用自定义索引创建Pandas系列
 
 ```python
 nums = [1, 2, 3, 4, 5]
@@ -134,12 +116,12 @@ print(s)
 ```
 
 ```sh
-    1    1
-    2    2
-    3    3
-    4    4
-    5    5
-    dtype: int64
+1    1
+2    2
+3    3
+4    4
+5    5
+dtype: int64
 ```
 
 ```python
@@ -149,13 +131,13 @@ print(fruits)
 ```
 
 ```sh
-    1    Orange
-    2    Banana
-    3    Mango
-    dtype: object
+1    Orange
+2    Banana
+3    Mango
+dtype: object
 ```
 
-### Creating Pandas Series from a Dictionary
+### 从字典创建Pandas系列
 
 ```python
 dct = {'name':'Asabeneh','country':'Finland','city':'Helsinki'}
@@ -167,13 +149,13 @@ print(s)
 ```
 
 ```sh
-    name       Asabeneh
-    country     Finland
-    city       Helsinki
-    dtype: object
+name       Asabeneh
+country     Finland
+city       Helsinki
+dtype: object
 ```
 
-### Creating a Constant Pandas Series
+### 创建常量Pandas系列
 
 ```python
 s = pd.Series(10, index = [1, 2, 3])
@@ -181,121 +163,78 @@ print(s)
 ```
 
 ```sh
-    1    10
-    2    10
-    3    10
-    dtype: int64
+1    10
+2    10
+3    10
+dtype: int64
 ```
 
-### Creating a  Pandas Series Using Linspace
+### 使用Linspace创建Pandas系列
 
 ```python
-s = pd.Series(np.linspace(5, 20, 10)) # linspace(starting, end, items)
+s = pd.Series(np.linspace(5, 20, 10)) # linspace(起始点, 终点, 项目数)
 print(s)
 ```
 
 ```sh
-    0     5.000000
-    1     6.666667
-    2     8.333333
-    3    10.000000
-    4    11.666667
-    5    13.333333
-    6    15.000000
-    7    16.666667
-    8    18.333333
-    9    20.000000
-    dtype: float64
+0     5.000000
+1     6.666667
+2     8.333333
+3    10.000000
+4    11.666667
+5    13.333333
+6    15.000000
+7    16.666667
+8    18.333333
+9    20.000000
+dtype: float64
 ```
 
-## DataFrames
+## 数据框（DataFrames）
 
-Pandas data frames can be created in different ways.
+Pandas数据框可以以不同的方式创建：
 
-### Creating DataFrames from List of Lists
+- 从列表的列表创建
+- 从字典创建
+- 从字典的列表创建
+- 从CSV文件创建
+
+### 从列表的列表创建数据框
 
 ```python
 data = [
-    ['Asabeneh', 'Finland', 'Helsink'],
+    ['Asabeneh', 'Finland', 'Helsinki'], 
     ['David', 'UK', 'London'],
     ['John', 'Sweden', 'Stockholm']
 ]
-df = pd.DataFrame(data, columns=['Names','Country','City'])
+df = pd.DataFrame(data, columns=['Name', 'Country', 'City'])
 print(df)
 ```
 
-<table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>Names</th>
-      <th>Country</th>
-      <th>City</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>0</td>
-      <td>Asabeneh</td>
-      <td>Finland</td>
-      <td>Helsink</td>
-    </tr>
-    <tr>
-      <td>1</td>
-      <td>David</td>
-      <td>UK</td>
-      <td>London</td>
-    </tr>
-    <tr>
-      <td>2</td>
-      <td>John</td>
-      <td>Sweden</td>
-      <td>Stockholm</td>
-    </tr>
-  </tbody>
-</table>
+```sh
+        Name Country      City
+0   Asabeneh Finland  Helsinki
+1      David      UK    London
+2       John  Sweden Stockholm
+```
 
-### Creating DataFrame Using Dictionary
+### 使用字典创建数据框
 
 ```python
 data = {'Name': ['Asabeneh', 'David', 'John'], 'Country':[
-    'Finland', 'UK', 'Sweden'], 'City': ['Helsiki', 'London', 'Stockholm']}
+    'Finland', 'UK', 'Sweden'], 'City': ['Helsinki', 'London', 'Stockholm']}
 df = pd.DataFrame(data)
 print(df)
 ```
 
-<table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>Name</th>
-      <th>Country</th>
-      <th>City</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>0</td>
-      <td>Asabeneh</td>
-      <td>Finland</td>
-      <td>Helsiki</td>
-    </tr>
-    <tr>
-      <td>1</td>
-      <td>David</td>
-      <td>UK</td>
-      <td>London</td>
-    </tr>
-    <tr>
-      <td>2</td>
-      <td>John</td>
-      <td>Sweden</td>
-      <td>Stockholm</td>
-    </tr>
-  </tbody>
-</table>
+```sh
+        Name Country      City
+0   Asabeneh Finland  Helsinki
+1      David      UK    London
+2       John  Sweden Stockholm
+```
 
-### Creating DataFrames from a List of Dictionaries
+### 从字典列表创建数据框
 
 ```python
 data = [
@@ -306,379 +245,139 @@ df = pd.DataFrame(data)
 print(df)
 ```
 
-<table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>Name</th>
-      <th>Country</th>
-      <th>City</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>0</td>
-      <td>Asabeneh</td>
-      <td>Finland</td>
-      <td>Helsinki</td>
-    </tr>
-    <tr>
-      <td>1</td>
-      <td>David</td>
-      <td>UK</td>
-      <td>London</td>
-    </tr>
-    <tr>
-      <td>2</td>
-      <td>John</td>
-      <td>Sweden</td>
-      <td>Stockholm</td>
-    </tr>
-  </tbody>
-</table>
-
-## Reading CSV File Using Pandas
-
-To download the CSV file, what is needed in this example, console/command line is enough:
-
 ```sh
-curl -O https://raw.githubusercontent.com/Asabeneh/30-Days-Of-Python/master/data/weight-height.csv
+        Name Country      City
+0   Asabeneh Finland  Helsinki
+1      David      UK    London
+2       John  Sweden Stockholm
 ```
 
-Put the downloaded file in your working directory.
+## 使用Pandas读取CSV文件
+
+让我们在数据目录中读取文件，将通过将文件路径作为参数传递给pd.read_csv()函数来读取weight-height.csv文件。让我们使用head()方法查看前五行。
 
 ```python
 import pandas as pd
 
-df = pd.read_csv('weight-height.csv')
-print(df)
-```
-
-### Data Exploration
-
-Let us read only the first 5 rows using head()
-
-```python
-print(df.head()) # give five rows we can increase the number of rows by passing argument to the head() method
-```
-
-
-<table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>Gender</th>
-      <th>Height</th>
-      <th>Weight</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>0</td>
-      <td>Male</td>
-      <td>73.847017</td>
-      <td>241.893563</td>
-    </tr>
-    <tr>
-      <td>1</td>
-      <td>Male</td>
-      <td>68.781904</td>
-      <td>162.310473</td>
-    </tr>
-    <tr>
-      <td>2</td>
-      <td>Male</td>
-      <td>74.110105</td>
-      <td>212.740856</td>
-    </tr>
-    <tr>
-      <td>3</td>
-      <td>Male</td>
-      <td>71.730978</td>
-      <td>220.042470</td>
-    </tr>
-    <tr>
-      <td>4</td>
-      <td>Male</td>
-      <td>69.881796</td>
-      <td>206.349801</td>
-    </tr>
-  </tbody>
-</table>
-
-Let us also explore the last recordings of the dataframe using the tail() methods.
-
-```python
-print(df.tail()) # tails give the last five rows, we can increase the rows by passing argument to tail method
-```
-
-<table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>Gender</th>
-      <th>Height</th>
-      <th>Weight</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>9995</td>
-      <td>Female</td>
-      <td>66.172652</td>
-      <td>136.777454</td>
-    </tr>
-    <tr>
-      <td>9996</td>
-      <td>Female</td>
-      <td>67.067155</td>
-      <td>170.867906</td>
-    </tr>
-    <tr>
-      <td>9997</td>
-      <td>Female</td>
-      <td>63.867992</td>
-      <td>128.475319</td>
-    </tr>
-    <tr>
-      <td>9998</td>
-      <td>Female</td>
-      <td>69.034243</td>
-      <td>163.852461</td>
-    </tr>
-    <tr>
-      <td>9999</td>
-      <td>Female</td>
-      <td>61.944246</td>
-      <td>113.649103</td>
-    </tr>
-  </tbody>
-</table>
-
-As you can see the csv file has three rows: Gender, Height and Weight. If the DataFrame would have a long rows, it would be hard to know all the columns. Therefore, we should use a method to know the columns.  we do not know the number of rows. Let's use shape method.
-
-```python
-print(df.shape) # as you can see 10000 rows and three columns
-```
-
-    (10000, 3)
-
-Let us get all the columns using columns.
-
-```python
-print(df.columns)
-```
-
-    Index(['Gender', 'Height', 'Weight'], dtype='object')
-
-Now, let us get a specific column using the column key
-
-```python
-heights = df['Height'] # this is now a series
-```
-
-```python
-print(heights)
+df = pd.read_csv('./data/weight-height.csv')
+print(df.head()) # 默认为前五行
 ```
 
 ```sh
-    0       73.847017
-    1       68.781904
-    2       74.110105
-    3       71.730978
-    4       69.881796
-              ...
-    9995    66.172652
-    9996    67.067155
-    9997    63.867992
-    9998    69.034243
-    9999    61.944246
-    Name: Height, Length: 10000, dtype: float64
+   Gender     Height      Weight
+0    Male  73.847017  241.893563
+1    Male  68.781904  162.310473
+2    Male  74.110105  212.740856
+3    Male  71.730978  220.042470
+4    Male  69.881796  206.349801
 ```
 
-```python
-weights = df['Weight'] # this is now a series
-```
+让我们使用tail()方法查看最后五行：
 
 ```python
-print(weights)
+print(df.tail()) # 最后五行
 ```
 
 ```sh
-    0       241.893563
-    1       162.310473
-    2       212.740856
-    3       220.042470
-    4       206.349801
-               ...
-    9995    136.777454
-    9996    170.867906
-    9997    128.475319
-    9998    163.852461
-    9999    113.649103
-    Name: Weight, Length: 10000, dtype: float64
+      Gender     Height      Weight
+9995  Female  66.172652  136.777454
+9996  Female  67.067155  170.867906
+9997  Female  63.867992  128.475319
+9998  Female  69.034243  163.852461
+9999  Female  61.944246  113.649103
 ```
 
+### 数据探索
+
+让我们使用shape属性获取行和列的数量：
 ```python
-print(len(heights) == len(weights))
-```
-
-    True
-
-The describe() method provides a descriptive statistical values of a dataset.
-
-```python
-print(heights.describe()) # give statistical information about height data
+print(df.shape) # 行和列的数量
 ```
 
 ```sh
-    count    10000.000000
-    mean        66.367560
-    std          3.847528
-    min         54.263133
-    25%         63.505620
-    50%         66.318070
-    75%         69.174262
-    max         78.998742
-    Name: Height, dtype: float64
+(10000, 3)
 ```
 
+如你所见，该数据集有10000行和3列。让我们获取有关数据的更多信息：
+
 ```python
-print(weights.describe())
+print(df.columns) # 列名
+print(df.head(10)) # 前10行
+print(df.tail(10)) # 最后10行
+print(df['Gender'].value_counts()) # 计算每个值有多少个
+print(df.describe()) # 数据统计概要
 ```
 
 ```sh
-    count    10000.000000
-    mean       161.440357
-    std         32.108439
-    min         64.700127
-    25%        135.818051
-    50%        161.212928
-    75%        187.169525
-    max        269.989699
-    Name: Weight, dtype: float64
+Index(['Gender', 'Height', 'Weight'], dtype='object')
+   Gender     Height      Weight
+0    Male  73.847017  241.893563
+1    Male  68.781904  162.310473
+2    Male  74.110105  212.740856
+3    Male  71.730978  220.042470
+4    Male  69.881796  206.349801
+5    Male  68.767792  152.212156
+6    Male  67.961960  183.927889
+7    Male  68.563817  175.929316
+8    Male  71.267570  196.028855
+9    Male  72.040119  205.801386
+      Gender     Height      Weight
+9990  Female  64.744846  139.725595
+9991  Female  62.109532  132.451630
+9992  Female  62.593008  130.727432
+9993  Female  62.100222  131.220717
+9994  Female  63.421888  133.330246
+9995  Female  66.172652  136.777454
+9996  Female  67.067155  170.867906
+9997  Female  63.867992  128.475319
+9998  Female  69.034243  163.852461
+9999  Female  61.944246  113.649103
+Gender
+Male      5000
+Female    5000
+Name: count, dtype: int64
+            Height        Weight
+count  10000.000000  10000.000000
+mean      66.367560    161.440357
+std        3.847528     32.108439
+min       54.263133     64.700127
+25%       63.505620    135.818051
+50%       66.318070    161.212928
+75%       69.174262    187.169525
+max       78.998742    269.989699
 ```
 
-```python
-print(df.describe())  # describe can also give statistical information from a dataFrame
-```
+## 修改数据框
 
-<table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>Height</th>
-      <th>Weight</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>count</td>
-      <td>10000.000000</td>
-      <td>10000.000000</td>
-    </tr>
-    <tr>
-      <td>mean</td>
-      <td>66.367560</td>
-      <td>161.440357</td>
-    </tr>
-    <tr>
-      <td>std</td>
-      <td>3.847528</td>
-      <td>32.108439</td>
-    </tr>
-    <tr>
-      <td>min</td>
-      <td>54.263133</td>
-      <td>64.700127</td>
-    </tr>
-    <tr>
-      <td>25%</td>
-      <td>63.505620</td>
-      <td>135.818051</td>
-    </tr>
-    <tr>
-      <td>50%</td>
-      <td>66.318070</td>
-      <td>161.212928</td>
-    </tr>
-    <tr>
-      <td>75%</td>
-      <td>69.174262</td>
-      <td>187.169525</td>
-    </tr>
-    <tr>
-      <td>max</td>
-      <td>78.998742</td>
-      <td>269.989699</td>
-    </tr>
-  </tbody>
-</table>
+### 创建数据框
 
-Similar to describe(), the info() method also give information about the dataset.
-
-## Modifying a DataFrame
-
-Modifying a DataFrame:
-    * We can create a new DataFrame
-    * We can create a new column and add it to the DataFrame,
-    * we can remove an existing column from a DataFrame,
-    * we can modify an existing column in a DataFrame,
-    * we can change the data type of column values in the DataFrame
-
-### Creating a DataFrame
-
-As always, first we import the necessary packages. Now, lets import pandas and numpy, two best friends ever.
+首先，让我们使用前面学到的内容创建一个数据框：
 
 ```python
+# 导入pandas包
 import pandas as pd
+# 导入numpy包
 import numpy as np
+# 数据
 data = [
-    {"Name": "Asabeneh", "Country":"Finland","City":"Helsinki"},
-    {"Name": "David", "Country":"UK","City":"London"},
-    {"Name": "John", "Country":"Sweden","City":"Stockholm"}]
+    {"Name": "张三", "Country":"中国", "City":"上海"},
+    {"Name": "李四", "Country":"中国", "City":"北京"},
+    {"Name": "王五", "Country":"中国", "City":"广州"}]
+# 创建一个数据框
 df = pd.DataFrame(data)
 print(df)
 ```
 
-<table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>Name</th>
-      <th>Country</th>
-      <th>City</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>0</td>
-      <td>Asabeneh</td>
-      <td>Finland</td>
-      <td>Helsinki</td>
-    </tr>
-    <tr>
-      <td>1</td>
-      <td>David</td>
-      <td>UK</td>
-      <td>London</td>
-    </tr>
-    <tr>
-      <td>2</td>
-      <td>John</td>
-      <td>Sweden</td>
-      <td>Stockholm</td>
-    </tr>
-  </tbody>
-</table>
+```sh
+    Name Country City
+0   张三    中国   上海
+1   李四    中国   北京
+2   王五    中国   广州
+```
 
-Adding a column to a DataFrame is like adding a key to a dictionary.
+### 添加新列
 
-First let's use the previous example to create a DataFrame. After we create the DataFrame, we will start modifying the columns and column values.
-
-### Adding a New Column
-
-Let's add a weight column in the DataFrame
+让我们向DataFrame添加权重列：
 
 ```python
 weights = [74, 78, 69]
@@ -686,531 +385,167 @@ df['Weight'] = weights
 df
 ```
 
-<table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>Name</th>
-      <th>Country</th>
-      <th>City</th>
-      <th>Weight</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>0</td>
-      <td>Asabeneh</td>
-      <td>Finland</td>
-      <td>Helsinki</td>
-      <td>74</td>
-    </tr>
-    <tr>
-      <td>1</td>
-      <td>David</td>
-      <td>UK</td>
-      <td>London</td>
-      <td>78</td>
-    </tr>
-    <tr>
-      <td>2</td>
-      <td>John</td>
-      <td>Sweden</td>
-      <td>Stockholm</td>
-      <td>69</td>
-    </tr>
-  </tbody>
-</table>
+```sh
+    Name Country City  Weight
+0   张三    中国   上海      74
+1   李四    中国   北京      78
+2   王五    中国   广州      69
+```
 
-Let's add a height column into the DataFrame aswell
+让我们添加一个高度列：
 
 ```python
 heights = [173, 175, 169]
 df['Height'] = heights
-print(df)
-```
-
-<table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>Name</th>
-      <th>Country</th>
-      <th>City</th>
-      <th>Weight</th>
-      <th>Height</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>0</td>
-      <td>Asabeneh</td>
-      <td>Finland</td>
-      <td>Helsinki</td>
-      <td>74</td>
-      <td>173</td>
-    </tr>
-    <tr>
-      <td>1</td>
-      <td>David</td>
-      <td>UK</td>
-      <td>London</td>
-      <td>78</td>
-      <td>175</td>
-    </tr>
-    <tr>
-      <td>2</td>
-      <td>John</td>
-      <td>Sweden</td>
-      <td>Stockholm</td>
-      <td>69</td>
-      <td>169</td>
-    </tr>
-  </tbody>
-</table>
-
-As you can see in the DataFrame above, we did add new columns, Weight and Height. Let's add one additional column called BMI(Body Mass Index) by calculating their BMI using thier mass and height. BMI is mass divided by height squared (in meters) - Weight/Height * Height.
-
-As you can see, the height is in centimeters, so we shoud change it to meters. Let's modify the height row.
-
-### Modifying column values
-
-```python
-df['Height'] = df['Height'] * 0.01
 df
 ```
 
-<table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>Name</th>
-      <th>Country</th>
-      <th>City</th>
-      <th>Weight</th>
-      <th>Height</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>0</td>
-      <td>Asabeneh</td>
-      <td>Finland</td>
-      <td>Helsinki</td>
-      <td>74</td>
-      <td>1.73</td>
-    </tr>
-    <tr>
-      <td>1</td>
-      <td>David</td>
-      <td>UK</td>
-      <td>London</td>
-      <td>78</td>
-      <td>1.75</td>
-    </tr>
-    <tr>
-      <td>2</td>
-      <td>John</td>
-      <td>Sweden</td>
-      <td>Stockholm</td>
-      <td>69</td>
-      <td>1.69</td>
-    </tr>
-  </tbody>
-</table>
-
-```python
-# Using functions makes our code clean, but you can calculate the bmi without one
-def calculate_bmi ():
-    weights = df['Weight']
-    heights = df['Height']
-    bmi = []
-    for w,h in zip(weights, heights):
-        b = w/(h*h)
-        bmi.append(b)
-    return bmi
-
-bmi = calculate_bmi()
-
+```sh
+    Name Country City  Weight  Height
+0   张三    中国   上海      74     173
+1   李四    中国   北京      78     175
+2   王五    中国   广州      69     169
 ```
 
+### 修改列值
+
+我们可以通过三种方式修改列：
+
+1. 直接在列名中写入新数据：
 
 ```python
-df['BMI'] = bmi
+df['Name'] = ['赵六', '钱七', '孙八']
 df
 ```
 
-<table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>Name</th>
-      <th>Country</th>
-      <th>City</th>
-      <th>Weight</th>
-      <th>Height</th>
-      <th>BMI</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>0</td>
-      <td>Asabeneh</td>
-      <td>Finland</td>
-      <td>Helsinki</td>
-      <td>74</td>
-      <td>1.73</td>
-      <td>24.725183</td>
-    </tr>
-    <tr>
-      <td>1</td>
-      <td>David</td>
-      <td>UK</td>
-      <td>London</td>
-      <td>78</td>
-      <td>1.75</td>
-      <td>25.469388</td>
-    </tr>
-    <tr>
-      <td>2</td>
-      <td>John</td>
-      <td>Sweden</td>
-      <td>Stockholm</td>
-      <td>69</td>
-      <td>1.69</td>
-      <td>24.158818</td>
-    </tr>
-  </tbody>
-</table>
-
-### Formatting DataFrame columns
-
-The BMI column values of the DataFrame are float with many significant digits after decimal. Let's change it to one significant digit after point.
-
-```python
-df['BMI'] = round(df['BMI'], 1)
-print(df)
+```sh
+    Name Country City  Weight  Height
+0   赵六    中国   上海      74     173
+1   钱七    中国   北京      78     175
+2   孙八    中国   广州      69     169
 ```
 
-<table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>Name</th>
-      <th>Country</th>
-      <th>City</th>
-      <th>Weight</th>
-      <th>Height</th>
-      <th>BMI</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>0</td>
-      <td>Asabeneh</td>
-      <td>Finland</td>
-      <td>Helsinki</td>
-      <td>74</td>
-      <td>1.73</td>
-      <td>24.7</td>
-    </tr>
-    <tr>
-      <td>1</td>
-      <td>David</td>
-      <td>UK</td>
-      <td>London</td>
-      <td>78</td>
-      <td>1.75</td>
-      <td>25.5</td>
-    </tr>
-    <tr>
-      <td>2</td>
-      <td>John</td>
-      <td>Sweden</td>
-      <td>Stockholm</td>
-      <td>69</td>
-      <td>1.69</td>
-      <td>24.2</td>
-    </tr>
-  </tbody>
-</table>
-
-The information in the DataFrame seems not yet complete, let's add birth year and current year columns.
+2. 通过索引进行修改：
 
 ```python
-birth_year = ['1769', '1985', '1990']
-current_year = pd.Series(2020, index=[0, 1,2])
-df['Birth Year'] = birth_year
-df['Current Year'] = current_year
+df.loc[1, 'Name'] = '小七'
 df
 ```
 
-<table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>Name</th>
-      <th>Country</th>
-      <th>City</th>
-      <th>Weight</th>
-      <th>Height</th>
-      <th>BMI</th>
-      <th>Birth Year</th>
-      <th>Current Year</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>0</td>
-      <td>Asabeneh</td>
-      <td>Finland</td>
-      <td>Helsinki</td>
-      <td>74</td>
-      <td>1.73</td>
-      <td>24.7</td>
-      <td>1769</td>
-      <td>2020</td>
-    </tr>
-    <tr>
-      <td>1</td>
-      <td>David</td>
-      <td>UK</td>
-      <td>London</td>
-      <td>78</td>
-      <td>1.75</td>
-      <td>25.5</td>
-      <td>1985</td>
-      <td>2020</td>
-    </tr>
-    <tr>
-      <td>2</td>
-      <td>John</td>
-      <td>Sweden</td>
-      <td>Stockholm</td>
-      <td>69</td>
-      <td>1.69</td>
-      <td>24.2</td>
-      <td>1990</td>
-      <td>2020</td>
-    </tr>
-  </tbody>
-</table>
+```sh
+    Name Country City  Weight  Height
+0   赵六    中国   上海      74     173
+1   小七    中国   北京      78     175
+2   孙八    中国   广州      69     169
+```
 
-## Checking data types of Column values
+通过iloc索引：
 
 ```python
-print(df.Weight.dtype)
+print('原始数据：\n', df)
+df.iloc[1, 0] = '阿七'
+print('修改后的数据：\n', df)
 ```
 
 ```sh
-    dtype('int64')
+原始数据：
+     Name Country City  Weight  Height
+0   赵六    中国   上海      74     173
+1   小七    中国   北京      78     175
+2   孙八    中国   广州      69     169
+修改后的数据：
+     Name Country City  Weight  Height
+0   赵六    中国   上海      74     173
+1   阿七    中国   北京      78     175
+2   孙八    中国   广州      69     169
 ```
+
+### 格式化数据框列
+
+让我们使用格式进行修改。强大公式是BMI：体重（kg）/ 身高²（m）。让我们添加一个BMI列：
 
 ```python
-df['Birth Year'].dtype # it gives string object , we should change this to number
+# 添加身高、体重和BMI列
+df['BMI'] = np.round(df['Weight'] / ((df['Height'] * 0.01) ** 2), 2) # 保留两位小数
 
-```
-
-```python
-df['Birth Year'] = df['Birth Year'].astype('int')
-print(df['Birth Year'].dtype) # let's check the data type now
-```
-
-```sh
-    dtype('int32')
-```
-
-Now same for the current year:
-
-```python
-df['Current Year'] = df['Current Year'].astype('int')
-df['Current Year'].dtype
-```
-
-```sh
-    dtype('int32')
-```
-
-Now, the column values of birth year and current year are integers. We can calculate the age.
-
-```python
-ages = df['Current Year'] - df['Birth Year']
-ages
-```
-
-    0    251
-    1     35
-    2     30
-    dtype: int32
-
-```python
-df['Ages'] = ages
 print(df)
 ```
 
-<table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>Name</th>
-      <th>Country</th>
-      <th>City</th>
-      <th>Weight</th>
-      <th>Height</th>
-      <th>BMI</th>
-      <th>Birth Year</th>
-      <th>Current Year</th>
-      <th>Ages</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>0</td>
-      <td>Asabeneh</td>
-      <td>Finland</td>
-      <td>Helsinki</td>
-      <td>74</td>
-      <td>1.73</td>
-      <td>24.7</td>
-      <td>1769</td>
-      <td>2019</td>
-      <td>250</td>
-    </tr>
-    <tr>
-      <td>1</td>
-      <td>David</td>
-      <td>UK</td>
-      <td>London</td>
-      <td>78</td>
-      <td>1.75</td>
-      <td>25.5</td>
-      <td>1985</td>
-      <td>2019</td>
-      <td>34</td>
-    </tr>
-    <tr>
-      <td>2</td>
-      <td>John</td>
-      <td>Sweden</td>
-      <td>Stockholm</td>
-      <td>69</td>
-      <td>1.69</td>
-      <td>24.2</td>
-      <td>1990</td>
-      <td>2019</td>
-      <td>29</td>
-    </tr>
-  </tbody>
-</table>
+```sh
+   Name Country City  Weight  Height   BMI
+0  赵六    中国   上海      74     173  24.73
+1  阿七    中国   北京      78     175  25.47
+2  孙八    中国   广州      69     169  24.16
+```
 
-The person in the first row lived so far for 251 years. It is unlikely for someone to live so long. Either it is a typo or the data is cooked. So lets fill that data with average of the columns without including outlier.
+## 检查列值的数据类型
 
-mean = (35 + 30)/ 2
+我们可以使用dtypes属性检查DataFrame中列的数据类型：
 
 ```python
-mean = (35 + 30)/ 2
-print('Mean: ',mean)	#it is good to add some description to the output, so we know what is what
+print(df.dtypes)
 ```
 
 ```sh
-   Mean:  32.5
+Name        object
+Country     object
+City        object
+Weight       int64
+Height       int64
+BMI        float64
+dtype: object
 ```
 
-### Boolean Indexing
+### 布尔索引
+
+布尔索引或布尔掩码允许您使用条件选择DataFrame中的特定行：
 
 ```python
-print(df[df['Ages'] > 120])
+# 创建一个数据框
+df = pd.DataFrame({
+    'name': ['张三', '李四', '王五', '赵六'],
+    'country': ['中国', '美国', '英国', '西班牙'],
+    'age': [25, 15, 22, 28],
+    '在职': [True, False, True, False]
+})
+
+print(df)
 ```
 
-<table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>Name</th>
-      <th>Country</th>
-      <th>City</th>
-      <th>Weight</th>
-      <th>Height</th>
-      <th>BMI</th>
-      <th>Birth Year</th>
-      <th>Current Year</th>
-      <th>Ages</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>0</td>
-      <td>Asabeneh</td>
-      <td>Finland</td>
-      <td>Helsinki</td>
-      <td>74</td>
-      <td>1.73</td>
-      <td>24.7</td>
-      <td>1769</td>
-      <td>2020</td>
-      <td>251</td>
-    </tr>
-  </tbody>
-</table>
+```sh
+  name country  age    在职
+0  张三     中国   25   True
+1  李四     美国   15  False
+2  王五     英国   22   True
+3  赵六   西班牙   28  False
+```
 
+让我们筛选出年龄大于20岁且在职的人员：
 
 ```python
-print(df[df['Ages'] < 120])
+print(df[(df['age'] > 20) & (df['在职'] == True)])
 ```
 
-<table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>Name</th>
-      <th>Country</th>
-      <th>City</th>
-      <th>Weight</th>
-      <th>Height</th>
-      <th>BMI</th>
-      <th>Birth Year</th>
-      <th>Current Year</th>
-      <th>Ages</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>1</td>
-      <td>David</td>
-      <td>UK</td>
-      <td>London</td>
-      <td>78</td>
-      <td>1.75</td>
-      <td>25.5</td>
-      <td>1985</td>
-      <td>2020</td>
-      <td>35</td>
-    </tr>
-    <tr>
-      <td>2</td>
-      <td>John</td>
-      <td>Sweden</td>
-      <td>Stockholm</td>
-      <td>69</td>
-      <td>1.69</td>
-      <td>24.2</td>
-      <td>1990</td>
-      <td>2020</td>
-      <td>30</td>
-    </tr>
-  </tbody>
-</table>
+```sh
+  name country  age   在职
+0  张三     中国   25  True
+2  王五     英国   22  True
+```
 
-## Exercises: Day 25
+## 练习：第25天
 
-1. Read the hacker_news.csv file from data directory
-1. Get the first five rows
-1. Get the last five rows
-1. Get the title column as pandas series
-1. Count the number of rows and columns
-    - Filter the titles which contain python
-    - Filter the titles which contain JavaScript
-    - Explore the data and make sense of it
+1. 阅读[hacker_news.csv](../data/hacker_news.csv)文件并获取前五行
+2. 获取标题列
+3. 获取行数、列数
+4. 获取前十行和最后十行
+5. 获取第二行和第四行从第二列到第四列的数据
+6. 获取主题为Python的行
+7. 获取Python主题行的数量
+8. 获取投票数超过200的所有行
+9. 按投票数排序数据框
+10. 按投票数进行降序排序
+11. 过滤掉Python主题并按票数排序
 
-🎉 CONGRATULATIONS ! 🎉
+🎉 恭喜！🎉
 
-[<< Day 24](../24_Day_Statistics/24_statistics.md) | [Day 26 >>](../26_Day_Python_web/26_python_web.md)
+[<< 第 24 天](../24_Day_Statistics/24_statistics.md) | [第 26 天 >>](../26_Day_Python_web/26_python_web.md) 

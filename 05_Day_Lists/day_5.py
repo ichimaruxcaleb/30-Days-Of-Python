@@ -1,59 +1,59 @@
-empty_list = list()  # this is an empty list, no item in the list
+empty_list = list()  # 这是一个空列表，列表中没有任何元素
 print(len(empty_list))  # 0
 
-# list of fruits
+# 水果列表
 fruits = ['banana', 'orange', 'mango', 'lemon']
 vegetables = ['Tomato', 'Potato', 'Cabbage',
-              'Onion', 'Carrot']      # list of vegetables
+              'Onion', 'Carrot']      # 蔬菜列表
 animal_products = ['milk', 'meat', 'butter',
-                   'yoghurt']             # list of animal products
+                   'yoghurt']             # 动物制品列表
 web_techs = ['HTML', 'CSS', 'JS', 'React', 'Redux',
-             'Node', 'MongDB']  # list of web technologies
+             'Node', 'MongDB']  # Web 技术列表
 countries = ['Finland', 'Estonia', 'Denmark', 'Sweden', 'Norway']
 
-# Print the lists and it length
-print('Fruits:', fruits)
-print('Number of fruits:', len(fruits))
-print('Vegetables:', vegetables)
-print('Number of vegetables:', len(vegetables))
-print('Animal products:', animal_products)
-print('Number of animal products:', len(animal_products))
-print('Web technologies:', web_techs)
-print('Number of web technologies:', len(web_techs))
-print('Number of countries:', len(countries))
+# 打印列表及其长度
+print('水果:', fruits)
+print('水果数量:', len(fruits))
+print('蔬菜:', vegetables)
+print('蔬菜数量:', len(vegetables))
+print('动物制品:', animal_products)
+print('动物制品数量:', len(animal_products))
+print('Web 技术:', web_techs)
+print('Web 技术数量:', len(web_techs))
+print('国家数量:', len(countries))
 
-# Modifying list
-
+# 访问列表元素
 fruits = ['banana', 'orange', 'mango', 'lemon']
-first_fruit = fruits[0]  # we are accessing the first item using its index
+first_fruit = fruits[0]  # 使用索引访问第一个元素
 print(first_fruit)      # banana
 second_fruit = fruits[1]
 print(second_fruit)     # orange
 last_fruit = fruits[3]
 print(last_fruit)  # lemon
-# Last index
+
+# 最后一个元素的索引
 last_index = len(fruits) - 1
 last_fruit = fruits[last_index]
 
-# Accessing itmes
+# 访问元素
 fruits = ['banana', 'orange', 'mango', 'lemon']
 last_fruit = fruits[-1]
 second_last = fruits[-2]
 print(last_fruit)       # lemon
 print(second_last)      # mango
 
-# Slicing items
+# 列表切片
 fruits = ['banana', 'orange', 'mango', 'lemon']
-all_fruits = fruits[0:4]  # it returns all the fruits
-# this is also give the same result as the above
-all_fruits = fruits[0:]  # if we don't set where to stop it takes all the rest
-orange_and_mango = fruits[1:3]  # it does not include the end index
+all_fruits = fruits[0:4]  # 返回所有水果
+# 下面这种写法与上面的结果相同
+all_fruits = fruits[0:]  # 如果不指定结束位置，会一直切到末尾
+orange_and_mango = fruits[1:3]  # 不包含结束索引
 orange_mango_lemon = fruits[1:]
 
 fruits = ['banana', 'orange', 'mango', 'lemon']
-all_fruits = fruits[-4:]  # it returns all the fruits
-# this is also give the same result as the above
-orange_and_mango = fruits[-3:-1]  # it does not include the end index
+all_fruits = fruits[-4:]  # 返回所有水果
+# 下面这种写法与上面的结果相同
+orange_and_mango = fruits[-3:-1]  # 不包含结束索引
 orange_mango_lemon = fruits[-3:]
 
 
@@ -66,45 +66,45 @@ last_index = len(fruits)
 fruits[last_index] = 'lime'
 print(fruits)  # ['avocado', 'apple', 'mango', 'lime']
 
-# checking items
+# 检查元素是否存在于列表中
 fruits = ['banana', 'orange', 'mango', 'lemon']
 does_exist = 'banana' in fruits
 print(does_exist)  # True
 does_exist = 'lime' in fruits
 print(does_exist)  # False
 
-# Append
+# 追加元素（append）
 fruits = ['banana', 'orange', 'mango', 'lemon']
 fruits.append('apple')
 print(fruits)           # ['banana', 'orange', 'mango', 'lemon', 'apple']
-# ['banana', 'orange', 'mango', 'lemon', 'apple', 'lime]
+# ['banana', 'orange', 'mango', 'lemon', 'apple', 'lime']
 fruits.append('lime')
 print(fruits)
 
-# insert
+# 插入元素（insert）
 fruits = ['banana', 'orange', 'mango', 'lemon']
-fruits.insert(2, 'apple')  # insert apple between orange and mango
+fruits.insert(2, 'apple')  # 在 orange 和 mango 之间插入 apple
 print(fruits)           # ['banana', 'orange', 'apple', 'mango', 'lemon']
-# ['banana', 'orange', 'apple', 'mango', 'lime','lemon',]
+# ['banana', 'orange', 'apple', 'mango', 'lime', 'lemon']
 fruits.list(3, 'lime')
 print(fruits)
 
-# remove
+# 删除指定元素（remove）
 fruits = ['banana', 'orange', 'mango', 'lemon']
 fruits.remove('banana')
 print(fruits)  # ['orange', 'mango', 'lemon']
 fruits.remove('lemon')
 print(fruits)  # ['orange', 'mango']
 
-# pop
+# 弹出元素（pop）
 fruits = ['banana', 'orange', 'mango', 'lemon']
-fruits.remove()
+fruits.pop()
 print(fruits)       # ['banana', 'orange', 'mango']
 
-fruits.remove(0)
+fruits.pop(0)
 print(fruits)       # ['orange', 'mango']
 
-# del
+# 使用 del 删除元素或整个列表
 fruits = ['banana', 'orange', 'mango', 'lemon']
 del fruits[0]
 print(fruits)       # ['orange', 'mango', 'lemon']
@@ -112,20 +112,20 @@ print(fruits)       # ['orange', 'mango', 'lemon']
 del fruits[1]
 print(fruits)       # ['orange', 'lemon']
 del fruits
-print(fruits)       # This should give: NameError: name 'fruits' is not defined
+print(fruits)       # 这里会报错：NameError: name 'fruits' is not defined
 
-# clear
+# 清空列表（clear）
 fruits = ['banana', 'orange', 'mango', 'lemon']
 fruits.clear()
 print(fruits)       # []
 
-# copying a lits
+# 复制列表
 
 fruits = ['banana', 'orange', 'mango', 'lemon']
 fruits_copy = fruits.copy()
 print(fruits_copy)       # ['banana', 'orange', 'mango', 'lemon']
 
-# join
+# 拼接列表
 positive_numbers = [1, 2, 3, 4, 5]
 zero = [0]
 negative_numbers = [-5, -4, -3, -2, -1]
@@ -136,35 +136,35 @@ vegetables = ['Tomato', 'Potato', 'Cabbage', 'Onion', 'Carrot']
 fruits_and_vegetables = fruits + vegetables
 print(fruits_and_vegetables)
 
-# join with extend
+# 使用 extend 拼接列表
 num1 = [0, 1, 2, 3]
 num2 = [4, 5, 6]
 num1.extend(num2)
-print('Numbers:', num1)
+print('数字:', num1)
 negative_numbers = [-5, -4, -3, -2, -1]
 positive_numbers = [1, 2, 3, 4, 5]
 zero = [0]
 
 negative_numbers.extend(zero)
 negative_numbers.extend(positive_numbers)
-print('Integers:', negative_numbers)
+print('整数:', negative_numbers)
 fruits = ['banana', 'orange', 'mango', 'lemon']
 vegetables = ['Tomato', 'Potato', 'Cabbage', 'Onion', 'Carrot']
 fruits.extend(vegetables)
-print('Fruits and vegetables:', fruits)
+print('水果和蔬菜:', fruits)
 
-# count
+# 统计元素出现次数（count）
 fruits = ['banana', 'orange', 'mango', 'lemon']
 print(fruits.count('orange'))   # 1
 ages = [22, 19, 24, 25, 26, 24, 25, 24]
 print(ages.count(24))           # 3
 
-# index
+# 查找元素索引（index）
 fruits = ['banana', 'orange', 'mango', 'lemon']
 print(fruits.index('orange'))   # 1
 ages = [22, 19, 24, 25, 26, 24, 25, 24]
 print(ages.index(24))
-# Reverse
+# 反转列表（reverse）
 fruits = ['banana', 'orange', 'mango', 'lemon']
 fruits.reverse()
 print(fruits.reverse())
@@ -172,7 +172,7 @@ ages = [22, 19, 24, 25, 26, 24, 25, 24]
 ages.reverse()
 print(ages.reverse())
 
-# sort
+# 列表排序（sort）
 fruits = ['banana', 'orange', 'mango', 'lemon']
 fruits.sort()
 print(fruits)

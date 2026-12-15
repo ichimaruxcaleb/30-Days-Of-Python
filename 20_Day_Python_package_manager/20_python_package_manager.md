@@ -1,55 +1,38 @@
-<div align="center">
-  <h1> 30 Days Of Python: Day 20 - PIP </h1>
-  <a class="header-badge" target="_blank" href="https://www.linkedin.com/in/asabeneh/">
-  <img src="https://img.shields.io/badge/style--5eba00.svg?label=LinkedIn&logo=linkedin&style=social">
-  </a>
-  <a class="header-badge" target="_blank" href="https://twitter.com/Asabeneh">
-  <img alt="Twitter Follow" src="https://img.shields.io/twitter/follow/asabeneh?style=social">
-  </a>
+# 30天Python编程挑战：第20天 - PIP
 
-<sub>Author:
-<a href="https://www.linkedin.com/in/asabeneh/" target="_blank">Asabeneh Yetayeh</a><br>
-<small>Second Edition: July, 2021</small>
-</sub>
-</div>
-
-[<< Day 19](../19_Day_File_handling/19_file_handling.md) | [Day 21 >>](../21_Day_Classes_and_objects/21_classes_and_objects.md)
-
-![30DaysOfPython](../images/30DaysOfPython_banner3@2x.png)
-
-- [📘 Day 20](#-day-20)
-  - [Python PIP - Python Package Manager](#python-pip---python-package-manager)
-    - [What is PIP ?](#what-is-pip-)
-    - [Installing PIP](#installing-pip)
-    - [Installing packages using pip](#installing-packages-using-pip)
-    - [Uninstalling Packages](#uninstalling-packages)
-    - [List of Packages](#list-of-packages)
-    - [Show Package](#show-package)
+- [第20天](#-第20天)
+  - [Python PIP - Python包管理器](#python-pip---python包管理器)
+    - [什么是PIP？](#什么是pip)
+    - [安装PIP](#安装pip)
+    - [使用pip安装包](#使用pip安装包)
+    - [卸载包](#卸载包)
+    - [包列表](#包列表)
+    - [显示包信息](#显示包信息)
     - [PIP Freeze](#pip-freeze)
-    - [Reading from URL](#reading-from-url)
-    - [Creating a Package](#creating-a-package)
-    - [Further Information About Packages](#further-information-about-packages)
-  - [Exercises: Day 20](#exercises-day-20)
+    - [从URL读取数据](#从url读取数据)
+    - [创建包](#创建包)
+    - [关于包的更多信息](#关于包的更多信息)
+  - [练习：第20天](#练习第20天)
 
-# 📘 Day 20
+# 📘 第20天
 
-## Python PIP - Python Package Manager
+## Python PIP - Python包管理器
 
-### What is PIP ?
+### 什么是PIP？
 
-PIP stands for Preferred installer program. We use _pip_ to install different Python packages.
-Package is a Python module that can contain one or more modules or other packages. A module or modules that we can install to our application is a package.
-In programming, we do not have to write every utility program, instead we install packages and import them to our applications.
+PIP代表首选安装程序(Preferred installer program)。我们使用_pip_来安装不同的Python包。
+包是一个Python模块，可以包含一个或多个模块或其他包。我们可以安装到应用程序中的模块或模块集合就是一个包。
+在编程中，我们不必编写每个实用程序，而是安装包并将它们导入到我们的应用程序中。
 
-### Installing PIP
+### 安装PIP
 
-If you did not install pip, let us install it now. Go to your terminal or command prompt and copy and paste this:
+如果你还没有安装pip，让我们现在安装它。转到你的终端或命令提示符，复制并粘贴：
 
 ```sh
 asabeneh@Asabeneh:~$ pip install pip
 ```
 
-Check if pip is installed by writing
+通过以下命令检查pip是否已安装：
 
 ```sh
 pip --version
@@ -60,25 +43,25 @@ asabeneh@Asabeneh:~$ pip --version
 pip 21.1.3 from /usr/local/lib/python3.7/site-packages/pip (python 3.9.6)
 ```
 
-As you can see, I am using pip version 21.1.3, if you see some number a bit below or above that, means you have pip installed.
+如你所见，我正在使用pip 21.1.3版本，如果你看到的数字比这个稍低或稍高，说明你已经安装了pip。
 
-Let us check some of the packages used in the Python community for different purposes. Just to let you know that there are lots of packages available for use with different applications.
+让我们了解一下Python社区中用于不同目的的一些包。请注意，有很多可用于不同应用程序的包。
 
-### Installing packages using pip
+### 使用pip安装包
 
-Let us try to install _numpy_, called numeric python. It is one of the most popular packages in machine learning and data science community.
+让我们尝试安装_numpy_，即数值Python。它是机器学习和数据科学社区中最流行的包之一。
 
-- NumPy is the fundamental package for scientific computing with Python. It contains among other things:
-  - a powerful N-dimensional array object
-  - sophisticated (broadcasting) functions
-  - tools for integrating C/C++ and Fortran code
-  - useful linear algebra, Fourier transform, and random number capabilities
+- NumPy是Python科学计算的基础包。它包含以下内容：
+  - 强大的N维数组对象
+  - 复杂的（广播）函数
+  - 用于集成C/C++和Fortran代码的工具
+  - 有用的线性代数、傅里叶变换和随机数功能
 
 ```sh
 asabeneh@Asabeneh:~$ pip install numpy
 ```
 
-Let us start using numpy. Open your python interactive shell, write python and then import numpy as follows:
+让我们开始使用numpy。打开你的Python交互式shell，输入python，然后按如下方式导入numpy：
 
 ```py
 asabeneh@Asabeneh:~$ python
@@ -101,7 +84,7 @@ array([3, 4, 5, 6, 7])
 >>>
 ```
 
-Pandas is an open source, BSD-licensed library providing high-performance, easy-to-use data structures and data analysis tools for the Python programming language. Let us install the big brother of numpy, _pandas_:
+Pandas是一个开源的、BSD许可的库，为Python编程语言提供高性能、易用的数据结构和数据分析工具。让我们安装numpy的"大兄弟"_pandas_：
 
 ```sh
 asabeneh@Asabeneh:~$ pip install pandas
@@ -115,14 +98,14 @@ Type "help", "copyright", "credits" or "license" for more information.
 >>> import pandas
 ```
 
-This section is not about numpy nor pandas, here we are trying to learn how to install packages and how to import them. If it is needed, we will talk about different packages in other sections.
+这一节不是关于numpy或pandas的，我们在这里尝试学习如何安装包以及如何导入它们。如果需要，我们将在其他章节讨论不同的包。
 
-Let us import a web browser module, which can help us to open any website. We do not need to install this module, it is already installed by default with Python 3. For instance if you like to open any number of websites at any time or if you like to schedule something, this _webbrowser_ module can be used.
+让我们导入一个Web浏览器模块，它可以帮助我们打开任何网站。我们不需要安装这个模块，它已经默认安装在Python 3中。例如，如果你想随时打开任意数量的网站，或者如果你想安排某些事情，可以使用这个_webbrowser_模块。
 
 ```py
-import webbrowser # web browser module to open websites
+import webbrowser # web浏览器模块用于打开网站
 
-# list of urls: python
+# 网址列表：Python
 url_lists = [
     'http://www.python.org',
     'https://www.linkedin.com/in/asabeneh/',
@@ -130,30 +113,30 @@ url_lists = [
     'https://twitter.com/Asabeneh',
 ]
 
-# opens the above list of websites in a different tab
+# 在不同的标签页中打开上面的网站列表
 for url in url_lists:
     webbrowser.open_new_tab(url)
 ```
 
-### Uninstalling Packages
+### 卸载包
 
-If you do not like to keep the installed packages, you can remove them using the following command.
+如果你不想保留已安装的包，可以使用以下命令删除它们。
 
 ```sh
 pip uninstall packagename
 ```
 
-### List of Packages
+### 包列表
 
-To see the installed packages on our machine. We can use pip followed by list.
+要查看我们机器上已安装的包，我们可以使用pip后跟list。
 
 ```sh
 pip list
 ```
 
-### Show Package
+### 显示包信息
 
-To show information about a package
+要显示有关包的信息：
 
 ```sh
 pip show packagename
@@ -173,7 +156,7 @@ Requires: python-dateutil, pytz, numpy
 Required-by:
 ```
 
-If we want even more details, just add --verbose
+如果我们想要更多的详细信息，只需添加--verbose
 
 ```sh
 asabeneh@Asabeneh:~$ pip show --verbose pandas
@@ -209,7 +192,7 @@ Entry-points:
 
 ### PIP Freeze
 
-Generate installed Python packages with their version and the output is suitable to use it in a requirements file. A requirements.txt file is a file that should contain all the installed Python packages in a Python project.
+生成已安装的Python包及其版本，输出适合在requirements文件中使用。requirements.txt文件是一个包含Python项目中所有已安装的Python包的文件。
 
 ```sh
 asabeneh@Asabeneh:~$ pip freeze
@@ -220,144 +203,92 @@ Pygments==1.6
 Sphinx==1.2.2
 ```
 
-The pip freeze gave us the packages used, installed and their version. We use it with requirements.txt file for deployment.
+pip freeze给我们列出了使用的、已安装的包及其版本。我们将它与requirements.txt文件一起用于部署。
 
-### Reading from URL
+### 从URL读取数据
 
-By now you are familiar with how to read or write on a file located on you local machine. Sometimes, we would like to read from a website using url or from an API.
-API stands for Application Program Interface. It is a means to exchange structured data between servers primarily as json data. To open a network connection, we need a package called _requests_ - it allows to open a network connection and to implement CRUD(create, read, update and delete) operations. In this section, we will cover only reading ore getting part of a CRUD.
+到目前为止，你已经熟悉了如何读取或写入位于本地机器上的文件。有时，我们想要使用url从网站或API读取数据。
+API代表应用程序编程接口。它是一种在服务器之间交换结构化数据的方式，主要是json数据。要打开网络连接，我们需要一个名为_requests_的包——它允许打开网络连接并实现CRUD（创建、读取、更新和删除）操作。在本节中，我们将只涵盖CRUD的读取或获取部分。
 
-Let us install _requests_:
+让我们安装_requests_：
 
 ```py
 asabeneh@Asabeneh:~$ pip install requests
 ```
 
-We will see _get_, _status_code_, _headers_, _text_ and _json_ methods in _requests_ module:
-  - _get()_: to open a network and fetch data from url - it returns a response object
-  - _status_code_: After we fetched data, we can check the status of the operation (success, error, etc)
-  - _headers_: To check the header types
-  - _text_: to extract the text from the fetched response object 
-  - _json_: to extract json data
-Let's read a txt file from this website, https://www.w3.org/TR/PNG/iso_8859-1.txt.
+我们将在_requests_模块中看到_get_、_status_code_、_headers_、_text_和_json_方法：
+  - _get()_：打开网络并从url获取数据——它返回一个响应对象
+  - _status_code_：在我们获取数据后，我们可以检查操作的状态（成功、错误等）
+  - _headers_：检查头部类型
+  - _text_：从获取的响应对象中提取文本
+  - _json_：提取json数据
+让我们从这个网站读取一个txt文件，https://www.w3.org/TR/PNG/iso_8859-1.txt。
 
 ```py
-import requests # importing the request module
+import requests # 导入请求模块
 
-url = 'https://www.w3.org/TR/PNG/iso_8859-1.txt' # text from a website
+url = 'https://www.w3.org/TR/PNG/iso_8859-1.txt' # 来自网站的文本
 
-response = requests.get(url) # opening a network and fetching a data
+response = requests.get(url) # 打开网络并获取数据
 print(response)
-print(response.status_code) # status code, success:200
-print(response.headers)     # headers information
-print(response.text) # gives all the text from the page
+print(response.status_code) # 状态码，成功时为200
+print(response.headers)     # 获取响应的头部信息
+print(response.text) # 获取文本数据
 ```
 
-```sh
-<Response [200]>
-200
-{'date': 'Sun, 08 Dec 2019 18:00:31 GMT', 'last-modified': 'Fri, 07 Nov 2003 05:51:11 GMT', 'etag': '"17e9-3cb82080711c0;50c0b26855880-gzip"', 'accept-ranges': 'bytes', 'cache-control': 'max-age=31536000', 'expires': 'Mon, 07 Dec 2020 18:00:31 GMT', 'vary': 'Accept-Encoding', 'content-encoding': 'gzip', 'access-control-allow-origin': '*', 'content-length': '1616', 'content-type': 'text/plain', 'strict-transport-security': 'max-age=15552000; includeSubdomains; preload', 'content-security-policy': 'upgrade-insecure-requests'}
-```
-
-- Let us read from an API. API stands for Application Program Interface. It is a means to exchange structure data between servers primarily a json data. An example of an API:https://restcountries.eu/rest/v2/all. Let us read this API using _requests_ module.
+让我们读取一个API并得到一个json数据：
 
 ```py
 import requests
-url = 'https://restcountries.eu/rest/v2/all'  # countries api
-response = requests.get(url)  # opening a network and fetching a data
-print(response) # response object
-print(response.status_code)  # status code, success:200
+url = 'https://restcountries.eu/rest/v2/all'  # 包含关于250多个国家的信息的国家API
+response = requests.get(url)  # 打开网络并获取数据
+print(response) # 响应对象
+print(response.status_code)  # 状态码，成功时为200
 countries = response.json()
-print(countries[:1])  # we sliced only the first country, remove the slicing to see all countries
+print(countries[:1])  # 我们只打印第一个国家信息，原始数据太大
 ```
 
-```sh
-<Response [200]>
-200
-[{'alpha2Code': 'AF',
-  'alpha3Code': 'AFG',
-  'altSpellings': ['AF', 'Afġānistān'],
-  'area': 652230.0,
-  'borders': ['IRN', 'PAK', 'TKM', 'UZB', 'TJK', 'CHN'],
-  'callingCodes': ['93'],
-  'capital': 'Kabul',
-  'cioc': 'AFG',
-  'currencies': [{'code': 'AFN', 'name': 'Afghan afghani', 'symbol': '؋'}],
-  'demonym': 'Afghan',
-  'flag': 'https://restcountries.eu/data/afg.svg',
-  'gini': 27.8,
-  'languages': [{'iso639_1': 'ps',
-                 'iso639_2': 'pus',
-                 'name': 'Pashto',
-                 'nativeName': 'پښتو'},
-                {'iso639_1': 'uz',
-                 'iso639_2': 'uzb',
-                 'name': 'Uzbek',
-                 'nativeName': 'Oʻzbek'},
-                {'iso639_1': 'tk',
-                 'iso639_2': 'tuk',
-                 'name': 'Turkmen',
-                 'nativeName': 'Türkmen'}],
-  'latlng': [33.0, 65.0],
-  'name': 'Afghanistan',
-  'nativeName': 'افغانستان',
-  'numericCode': '004',
-  'population': 27657145,
-  'region': 'Asia',
-  'regionalBlocs': [{'acronym': 'SAARC',
-                     'name': 'South Asian Association for Regional Cooperation',
-                     'otherAcronyms': [],
-                     'otherNames': []}],
-  'subregion': 'Southern Asia',
-  'timezones': ['UTC+04:30'],
-  'topLevelDomain': ['.af'],
-  'translations': {'br': 'Afeganistão',
-                   'de': 'Afghanistan',
-                   'es': 'Afganistán',
-                   'fa': 'افغانستان',
-                   'fr': 'Afghanistan',
-                   'hr': 'Afganistan',
-                   'it': 'Afghanistan',
-                   'ja': 'アフガニスタン',
-                   'nl': 'Afghanistan',
-                   'pt': 'Afeganistão'}}]
+我们用一个国家API示例获取了json数据。我们可以导入json模块，并使用json.loads(response.text)方法将文本转换为json格式。然而，我们也可以直接使用response.json()方法。
+
+Let us see another example similar to the above but with a different API, world_bank_ethiopia data:
+让我们看另一个类似于上面的例子，但使用不同的API，世界银行埃塞俄比亚数据：
+
+```py
+import requests
+from pprint import pp # 导入pretty print，以美观地显示
+
+url = 'http://api.worldbank.org/countries/et?format=json'  # 埃塞俄比亚经济数据API
+response = requests.get(url)  # 打开网络并获取数据
+print(response) # 响应对象
+print(response.status_code)  # 状态码，成功时为200
+# 让我们改变响应的JSON格式
+ethiopia_data = response.json()
+pp(ethiopia_data) # 用pretty print打印数据
 ```
 
-We use _json()_ method from response object, if the we are fetching JSON data. For txt, html, xml and other file formats we can use _text_.
+### 创建包
 
-### Creating a Package
-
-We organize a large number of files in different folders and sub-folders based on some criteria, so that we can find and manage them easily. As you know, a module can contain multiple objects, such as classes, functions, etc. A package can contain one or more relevant modules. A package is actually a folder containing one or more module files. Let us create a package named mypackage, using the following steps:
-
-Create a new folder named mypackage inside 30DaysOfPython folder
-Create an empty **__init__**.py file in the mypackage folder.
-Create modules arithmetic.py and greet.py with following code:
+我们可以创建自己的包，上传到Python包管理器仓库，并从那里下载它。让我们创建一个非常简单的包来演示。创建一个名为mypackage的目录，在该目录中创建一个名为__init__.py的空文件和以下文件：
 
 ```py
 # mypackage/arithmetics.py
-# arithmetics.py
 def add_numbers(*args):
     total = 0
     for num in args:
         total += num
     return total
 
-
 def subtract(a, b):
     return (a - b)
-
 
 def multiple(a, b):
     return a * b
 
-
 def division(a, b):
     return a / b
 
-
 def remainder(a, b):
     return a % b
-
 
 def power(a, b):
     return a ** b
@@ -365,95 +296,57 @@ def power(a, b):
 
 ```py
 # mypackage/greet.py
-# greet.py
 def greet_person(firstname, lastname):
     return f'{firstname} {lastname}, welcome to 30DaysOfPython Challenge!'
 ```
 
-The folder structure of your package should look like this:
+__init__.py在python 3.3及更高版本中并非绝对必要，但对于兼容性，最好加上。
 
-```sh
-─ mypackage
-    ├── __init__.py
-    ├── arithmetic.py
-    └── greet.py
+现在，让我们使用刚刚创建的包：
+
+```py
+from mypackage import arithmetics
+print(arithmetics.add_numbers(1, 2, 3, 5))
+print(arithmetics.subtract(5, 3))
+print(arithmetics.multiple(5, 3))
+print(arithmetics.division(5, 3))
+print(arithmetics.remainder(5, 3))
+print(arithmetics.power(5, 3))
+
+from mypackage import greet
+print(greet.greet_person('张', '三'))
 ```
 
-Now let's open the python interactive shell and try the package we have created:
+### 关于包的更多信息
 
-```sh
-asabeneh@Asabeneh:~/Desktop/30DaysOfPython$ python
-Python 3.9.6 (default, Jun 28 2021, 15:26:21)
-[Clang 11.0.0 (clang-1100.0.33.8)] on darwin
-Type "help", "copyright", "credits" or "license" for more information.
->>> from mypackage import arithmetics
->>> arithmetics.add_numbers(1, 2, 3, 5)
-11
->>> arithmetics.subtract(5, 3)
-2
->>> arithmetics.multiple(5, 3)
-15
->>> arithmetics.division(5, 3)
-1.6666666666666667
->>> arithmetics.remainder(5, 3)
-2
->>> arithmetics.power(5, 3)
-125
->>> from mypackage import greet
->>> greet.greet_person('Asabeneh', 'Yetayeh')
-'Asabeneh Yetayeh, welcome to 30DaysOfPython Challenge!'
->>>
-```
+- Python有许多不同目的的内置包和模块，但有些不包含在内置包中，我们需要安装它们。
+- 有多种方法可以安装包，但建议使用pip。
+  - 使用 pip：pip是Python、PyPI和virtualenv推荐的安装和管理Python包的工具。
+- 如何列出已安装的包：
+  - pip list：列出机器中安装的所有包。
+- 使用requirements.txt进行开发环境和生产环境：
+  - 要生成已安装包的列表：pip freeze来本地生成已安装包的列表，以便用于开发环境和生产环境需求。
+- 如何卸载包：
+  - 要卸载，请使用pip：pip uninstall packagename。
+  - 另一种方法：pip uninstall -r requirements.txt卸载在requirements.txt中列出的所有包。
+- 使用virtualenv：
+  - virtualenv是一个工具，用于创建隔离的Python环境。它创建一个在自己的目录树中包含所有必要的可执行文件，以使用指定版本的Python运行Python项目所需的包。
+  - 原始的virtualenv工具可以通过
+    - pip install virtualenv
+    - 来安装。
 
-As you can see our package works perfectly. The package folder contains a special file called **__init__**.py - it stores the package's content. If we put **__init__**.py in the package folder, python start recognizes it as a package.
-The **__init__**.py exposes specified resources from its modules to be imported to other python files. An empty **__init__**.py file makes all functions available when a package is imported. The **__init__**.py is essential for the folder to be recognized by Python as a package.
+## 练习：第20天
 
-### Further Information About Packages
+1. 阅读关于虚拟环境的更多信息，尝试创建虚拟环境并安装至少一个包
 
-- Database
-  - SQLAlchemy or SQLObject - Object oriented access to several different database systems
-    - _pip install SQLAlchemy_
-- Web Development
-  - Django - High-level web framework.
-    - _pip install django_
-  - Flask - micro framework for Python based on Werkzeug, Jinja 2. (It's BSD licensed)
-    - _pip install flask_
-- HTML Parser
-  - [Beautiful Soup](https://www.crummy.com/software/BeautifulSoup/bs4/doc/) - HTML/XML parser designed for quick turnaround projects like screen-scraping, will accept bad markup.
-    - _pip install beautifulsoup4_
-  - PyQuery - implements jQuery in Python; faster than BeautifulSoup, apparently.
+2. 使用一个国家API，获取所有国家信息，并找出前十个人口最多的国家
 
-- XML Processing
-  - ElementTree - The Element type is a simple but flexible container object, designed to store hierarchical data structures, such as simplified XML infosets, in memory. --Note: Python 2.5 and up has ElementTree in the Standard Library
-- GUI
-  - PyQt - Bindings for the cross-platform Qt framework.
-  - TkInter - The traditional Python user interface toolkit.
-- Data Analysis, Data Science and Machine learning
-  - Numpy: Numpy(numeric python) is known as one of the most popular machine learning library in Python.
-  - Pandas: is a data analysis, data science and a machine learning library in Python that provides data structures of high-level and a wide variety of tools for analysis.
-  - SciPy: SciPy is a machine learning library for application developers and engineers. SciPy library contains modules for optimization, linear algebra, integration, image processing, and statistics.
-  - Scikit-Learn: It is NumPy and SciPy. It is considered as one of the best libraries for working with complex data.
-  - TensorFlow: is a machine learning library built by Google.
-  - Keras: is considered as one of the coolest machine learning libraries in Python. It provides an easier mechanism to express neural networks. Keras also provides some of the best utilities for compiling models, processing data-sets, visualization of graphs, and much more.
-- Network:
-  - requests: is a package which we can use to send requests to a server(GET, POST, DELETE, PUT)
-    - _pip install requests_
+3. 从国家API数据中找出官方语言是英语(eng)的所有国家
 
-🌕 You are always progressing and you are a head of 20 steps to your way to greatness. Now do some exercises for your brain and muscles.
+4. 从国家API数据中获取数据，根据国家的面积找出前十个最大的国家
 
-## Exercises: Day 20
+5. 从国家API数据中找出所有从新列出的国家，按他们的首都排序
 
-1. Read this url and find the 10 most frequent words. romeo_and_juliet = 'http://www.gutenberg.org/files/1112/1112.txt'
-2. Read the cats API and cats_api = 'https://api.thecatapi.com/v1/breeds' and find :
-   1. the min, max, mean, median, standard deviation of cats' weight in metric units.
-   2. the min, max, mean, median, standard deviation of cats' lifespan in years.
-   3. Create a frequency table of country and breed of cats
-3. Read the [countries API](https://restcountries.eu/rest/v2/all) and find
-   1. the 10 largest countries
-   2. the 10 most spoken languages
-   3. the total number of languages in the countries API
-4. UCI is one of the most common places to get data sets for data science and machine learning. Read the content of UCL (https://archive.ics.uci.edu/ml/datasets.php). Without additional libraries it will be difficult, so you may try it with BeautifulSoup4
+🎉 恭喜！🎉
 
-🎉 CONGRATULATIONS ! 🎉
-
-[<< Day 19](../19_Day_File_handling/19_file_handling.md) | [Day 21 >>](../21_Day_Classes_and_objects/21_classes_and_objects.md)
+[<< 第 19 天](../19_Day_File_handling/19_file_handling.md) | [第 21 天 >>](../21_Day_Classes_and_objects/21_classes_and_objects.md) 
